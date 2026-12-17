@@ -8,7 +8,8 @@ from pathlib import Path
 
 from narrate import ROOT, FILM, chapters
 
-sys.path[:0] = [str(ROOT), str(ROOT / "vendor")]
+sys.path.insert(0, str(ROOT / "vendor"))
+sys.path.insert(0, str(ROOT))
 import pymupdf
 from playwright.sync_api import sync_playwright
 from werkzeug.serving import WSGIRequestHandler, make_server
@@ -153,7 +154,7 @@ def capture(p, url, sections):
         p.fill("#register [name=email]", "layla@example.org")
         shot("new")
         p.keyboard.press("Escape")
-        p.locator(".person button").first.click()
+        p.click('.person[data-id="M6"] button')
         shot("card")
         go("/catalog#book-3")
         p.wait_for_selector("dialog[open]")
@@ -170,7 +171,7 @@ def capture(p, url, sections):
             if name != "returned":
                 p.click(".checkout-demo .read")
         go("/members")
-        p.locator(".person button").first.click()
+        p.click('.person[data-id="M6"] button')
         p.eval_on_selector("dialog[open]", "d=>d.scrollTop=d.scrollHeight")
         shot("picks")
     if "operations" in sections:
@@ -288,7 +289,7 @@ def capture(p, url, sections):
 
 
 if __name__ == "__main__":
-    sections = sys.argv[1:] or list(chapters)
+    sections = sys.argv[1:] or [*chapters, "extra"]
     if "models" in sections:
         documents()
     with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:

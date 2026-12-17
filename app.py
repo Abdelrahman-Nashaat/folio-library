@@ -83,6 +83,7 @@ def create_app(
     rehearsal=False,
     clock=date.today,
     web_demo=False,
+    flask_app=None,
 ):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -90,7 +91,7 @@ def create_app(
     if not web_demo and not key.exists():
         key.write_bytes(secrets.token_bytes(32))
     initialize(path, clock())
-    app = Flask(__name__)
+    app = flask_app or Flask(__name__)
     app.config.update(
         LOAN_DAYS=DAYS,
         SECRET_KEY=secrets.token_bytes(32) if web_demo else key.read_bytes(),

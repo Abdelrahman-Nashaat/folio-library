@@ -53,9 +53,9 @@ for name in (
 
 with (OUT / "app.py").open("a", encoding="utf8") as f:
     f.write("""
-if __name__ != '__main__':
-    seed = Path(tempfile.mkdtemp(prefix='folio-')) / 'seed.db'
-    app = create_app(seed, rehearsal=True, web_demo=True)
+app = Flask(__name__)
+seed = Path(tempfile.mkdtemp(prefix='folio-')) / 'seed.db'
+create_app(seed, rehearsal=True, web_demo=True, flask_app=app)
 """)
 (OUT / "vercel.json").write_text(json.dumps({"framework": "flask"}))
 (OUT / ".python-version").write_text("3.13\n")

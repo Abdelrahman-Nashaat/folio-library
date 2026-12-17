@@ -19,7 +19,7 @@ Open **videos.html** and press Play once for a continuous 17 minute 55 second pr
 | 10:28 | [The 16 sequence diagrams](https://folio-cce418.vercel.app/videos.html#sequences) |
 | 12:42 | [Editing and saving UML](https://folio-cce418.vercel.app/videos.html#editing) |
 | 13:27 | [Implementation](https://folio-cce418.vercel.app/videos.html#engineering) |
-| 14:59 | [Acceptance checks and policy changes](https://folio-cce418.vercel.app/videos.html#lab) |
+| 15:00 | [Acceptance checks and policy changes](https://folio-cce418.vercel.app/videos.html#lab) |
 | 16:59 | [Results and limitations](https://folio-cce418.vercel.app/videos.html#closing) |
 
 ### Hosted edition

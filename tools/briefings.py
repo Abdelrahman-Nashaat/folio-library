@@ -2,7 +2,6 @@
 
 import csv
 from html import escape
-from pathlib import Path
 from shutil import copyfile
 from playwright.sync_api import sync_playwright
 
@@ -214,7 +213,7 @@ def frames(p):
         lines = text[text.index(start) :].splitlines()[:count]
         if len(lines) > 1:
             indent = len(text[: text.index(start)].split("\n")[-1])
-            lines[1:] = [l[indent:] for l in lines[1:]]
+            lines[1:] = [line[indent:] for line in lines[1:]]
         code = "\n".join(lines).replace("single_loan ON", "single_loan\n    ON")
         save(
             name,
