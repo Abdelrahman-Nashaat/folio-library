@@ -1,5 +1,10 @@
 @font-face{font-family:Archive;src:url(fonts/eb-garamond-latin-wght-normal.woff2)}
 @font-face{font-family:Manrope;src:url(fonts/manrope-latin-wght-normal.woff2)}
+@font-face{font-family:NotoArabic;src:url(fonts/noto-sans-arabic-arabic-wght-normal.woff2)}
+#jump{width:100%;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #39433d;border-radius:10px;background:#171e1b;color:#fff7e8;font:600 14px Manrope,sans-serif;text-overflow:ellipsis}
+section{min-width:0}
+#transcript bdi[lang=ar]{text-align:right;font:500 16px/2 Manrope,NotoArabic,sans-serif}
+#list a[href="#arabic"]{border-bottom:1px solid #42473b;margin-bottom:6px;color:#efc788}
 *{box-sizing:border-box}
 :root{--gold:#efc788;--paper:#fff7e8;--line:#303936;--muted:#acb8b1;color-scheme:dark}
 body{background:#0d1110;color:var(--paper);margin:0;font:500 15px/1.5 Manrope,sans-serif}

@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(address, wait_until="domcontentloaded", timeout=60000)
     page.wait_for_function('document.querySelector("video").readyState >= 1')
-    assert page.locator("#list a").count() == 12
+    assert page.locator("#list a").count() == 13
     assert page.locator("#transcript button").count() == 122
     page.evaluate("document.fonts.ready")
     page.screenshot(path=out / "videos-desktop.png")
@@ -32,8 +32,20 @@ with sync_playwright() as pw:
         "document.querySelector('video').currentTime>1061.8 && !document.querySelector('video').paused"
     )
     page.click("summary")
+    page.locator('#list a[href="#arabic"]').click()
+    page.wait_for_function("document.querySelector('video').currentTime>.2")
+    assert page.locator('#transcript [lang="ar"]').count() == 122
+    assert page.locator("#jump option").count() == 11
+    assert page.evaluate(
+        "Math.abs(document.querySelector('video').duration-window.arabicFilm.duration)<.3"
+    )
+    page.select_option("#jump", index=10)
+    page.wait_for_function(
+        "document.querySelector('video').currentTime >= +document.querySelector('#jump option:last-child').value"
+    )
+    print("Arabic playback, 122 transcript cues and chapter seeking passed.")
     for i in range(1, 12):
-        link = page.locator("#list a").nth(i)
+        link = page.locator("#list a").nth(i + 1)
         link.click()
         page.wait_for_function("""() => {
             const player = document.querySelector('video');

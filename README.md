@@ -6,6 +6,10 @@ Tanta University · Faculty of Engineering · Software Engineering CCE 418
 
 ### Presenting Folio
 
+[Play the Arabic presentation](https://folio-cce418.vercel.app/videos.html#arabic) · [Download the Arabic MP4](https://folio-cce418.vercel.app/docs/videos/arabic.mp4)
+
+The 26 minute 3 second Arabic edition follows the same 11 chapters with Egyptian Arabic narration, English technical terminology and the original visuals. Use the chapter menu to jump between topics, or expand the timed transcript to select an individual explanation. The Arabic MP4 includes chapter markers and plays independently of the English offline ZIP.
+
 Open **videos.html** and press Play once for a continuous 17 minute 55 second presentation. The English narration is synthesized. The presentation combines captures of the running system, diagrams from the UML atlas, source excerpts and the recorded checks. The video includes visible captions. Expand the transcript to jump to any of 122 explanations. For a classroom without internet, play **docs/videos/presentation.mp4** locally.
 
 | Start | Chapter |
@@ -31,6 +35,8 @@ Every hosted request uses a temporary in-memory SQLite database. The browser hol
 For deployment, run **python tools/web_build.py** and deploy **.qa/webapp** as a Flask project with a private random **FOLIO_KEY** environment variable. The deployment excludes the working database and any local keys. The offline edition requires no hosting account.
 
 To regenerate the films on Windows, install the optional authoring dependencies Playwright, PyMuPDF, Pillow, edge-tts and imageio-ffmpeg. With Microsoft Edge installed, run these Python scripts under **tools** in order. Start with **narrate.py** (sends the English script to the speech service), then **film.py**, **briefings.py**, **render.py** and **videos_check.py**. The included videos play without those tools.
+
+For the Arabic edition, also install NumPy. After capturing the same visuals, run **python tools/narrate.py --arabic** to synthesize the Arabic script, then **python tools/render_arabic.py** to generate the chaptered video, captions and transcript. Both voices use synthetic speech.
 
 ### Project overview
 
