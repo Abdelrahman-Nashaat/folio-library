@@ -1,0 +1,55 @@
+<section class="metrics panel">
+{% for label,n,key in [(t('Titles','عناوين'),total,'library'),(t('Active loans','إعارات جارية'),active|length,'book-open'),(t('Overdue','متأخرة'),active|selectattr('fine')|list|length,'clock'),(t('Late fees · EGP','غرامات بالجنيه'),history|sum(attribute='fine'),'coins'),(t('Reading visits','زيارات القراءة'),readings|length,'armchair')] %}
+  <div>{{icon(key)}}<span>{{label}}<strong>{{n}}</strong></span></div>
+{% endfor %}
+</section>
+<div class="insights">
+  <section class="panel inventory">
+    <h2>{{t('Copy availability','حالة النسخ')}}</h2>
+    <div class="distribution">
+      <div class="ring"><strong>{{inventory|sum}}</strong>{{t('Copies','نسخ')}}</div>
+      <div class="key">
+        {% for n in inventory %}
+        <div style="--color:var(--c{{loop.index}})">{{[t('On shelf','على الرف'),t('On loan','معارة'),t('Reserved','محجوزة'),t('In reading room','في قاعة القراءة')][loop.index0]}}<b>{{n}}</b></div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="panel activity">
+    <div class="chart-head"><h2>{{t('Weekly activity','النشاط الأسبوعي')}}</h2>
+    <span>{{t('Loans','إعارات')}}</span><span>{{t('Returns','إرجاع')}}</span></div>
+    <div class="timeline" dir="ltr">
+      <svg viewBox="0 0 700 136" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="wash" x2="0" y2="1">
+          <stop stop-color="currentColor" stop-opacity=".32"/><stop offset="1" stop-color="currentColor" stop-opacity=".02"/>
+        </linearGradient></defs>
+        <path class="area" fill="url(#wash)"/><path class="issued"/><path class="returned"/>
+      </svg>
+      {% for w in weeks %}
+      <div class="week" tabindex="0" data-issued="{{w.issued}}" data-returned="{{w.returned}}">
+        <i></i><i></i><time>{{w.label}}</time>
+        <div role="tooltip"><bdi>{{w.start}} – {{w.end}}</bdi>
+        <span dir="auto">{{t('Loans','إعارات')}} · {{w.issued}}</span><span dir="auto">{{t('Returns','إرجاع')}} · {{w.returned}}</span></div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+<section class="ranking panel">
+  <h2>{{t('Most borrowed','الأكثر استعارة')}}</h2>
+  <div>
+  {% for b in popular %}
+    <a {% if b.id in current_ids %}href="/catalog?q={{b.title|urlencode}}"{% endif %}>
+      {{cover(b)}}<span><b>{{b.title}}</b><small>{{icon('book-open')}} {{b.n}}</small></span>
+    </a>
+  {% else %}<p>{{t('No loans yet.','لم تتم أي إعارات بعد.')}}</p>{% endfor %}
+  </div>
+  {% if months %}
+  <details class="monthly">
+    <summary>{{t('Loans by month','الإعارات شهريًا')}}</summary>
+    {% for month,n in months %}
+      <p>{{month}}<meter min="0" max="{{months|map(attribute=1)|max}}" value="{{n}}"></meter>{{n}}</p>
+    {% endfor %}
+  </details>
+  {% endif %}
+</section>

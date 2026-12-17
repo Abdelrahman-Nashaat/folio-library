@@ -1,0 +1,13 @@
+.tools/
+vendor/
+__pycache__/
+data/
+*.zip
+*.log
+*.pyc
+.qa/
+node_modules/
+*.tmp
+~$*
+*.folio
+.ruff_cache/

@@ -1,0 +1,669 @@
+{
+  "project": "Folio · CCE 418",
+  "environment": "Isolated SQLite · simulated calendar from 2026-12-01",
+  "exported": "2026-12-17T00:30:50.669Z",
+  "runs": [
+    {
+      "analysis": 10,
+      "depends": "Catalog data",
+      "design": 11,
+      "extension": {
+        "action": "A visitor searches for Dune with Available selected after C3 returns to a waiting queue.",
+        "recovery": "Clear the filter to see the title marked Held for pickup.",
+        "response": "0 matches",
+        "title": "A returned copy is on hold"
+      },
+      "id": "T01",
+      "iteration": 1,
+      "report": 10,
+      "requirement": "FR01",
+      "rule": "Visitors can find a title by author and see when its last copy is out.",
+      "source": "/api/catalog · catalog.rank",
+      "title": "Search the catalog",
+      "elapsed": 151,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "Glass Rivers",
+          "expected": "Glass Rivers",
+          "label": "Author search",
+          "passed": true
+        },
+        {
+          "actual": "1",
+          "expected": "1",
+          "label": "Free copies before issue",
+          "passed": true
+        },
+        {
+          "actual": "Glass Rivers · 0",
+          "expected": "Glass Rivers · 0",
+          "label": "Same title after issue",
+          "passed": true
+        },
+        {
+          "actual": "0",
+          "expected": "0",
+          "label": "Unrelated search results",
+          "passed": true
+        },
+        {
+          "actual": "0 matches",
+          "expected": "0 matches",
+          "extension": true,
+          "label": "System response",
+          "passed": true
+        },
+        {
+          "actual": "None",
+          "expected": "None",
+          "extension": true,
+          "label": "Tables changed",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:48+02:00"
+    },
+    {
+      "analysis": 12,
+      "depends": "FR01, FR07",
+      "design": 13,
+      "extension": {
+        "action": "A librarian submits the previous visitor’s End reading form after a new session starts on C2.",
+        "recovery": "Refresh Circulation. Leave the new reading open until that visitor finishes.",
+        "response": "Record changed. Refresh and try again.",
+        "title": "A second visitor has the copy"
+      },
+      "id": "T02",
+      "iteration": 2,
+      "report": 11,
+      "requirement": "FR02",
+      "rule": "A visitor can read on site without joining. No one can borrow that copy until the session ends.",
+      "source": "/action/read · /action/finish",
+      "title": "Read on site",
+      "elapsed": 155,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "0",
+          "expected": "0",
+          "label": "C2 during reading",
+          "passed": true
+        },
+        {
+          "actual": "Copy unavailable",
+          "expected": "Copy unavailable",
+          "label": "Desk response to borrow",
+          "passed": true
+        },
+        {
+          "actual": "2",
+          "expected": "2",
+          "label": "Free copies after reading",
+          "passed": true
+        },
+        {
+          "actual": "0",
+          "expected": "0",
+          "label": "Loans or fees created for C2",
+          "passed": true
+        },
+        {
+          "actual": "Record changed. Refresh and try again.",
+          "expected": "Record changed. Refresh and try again.",
+          "extension": true,
+          "label": "System response",
+          "passed": true
+        },
+        {
+          "actual": "None",
+          "expected": "None",
+          "extension": true,
+          "label": "Tables changed",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:48+02:00"
+    },
+    {
+      "analysis": 14,
+      "depends": "Staff access",
+      "design": 15,
+      "extension": {
+        "action": "A librarian registers the same address again using uppercase letters.",
+        "recovery": "Look up the existing card and verify the visitor’s identity before reusing it.",
+        "response": "Duplicate entry",
+        "title": "The email is already registered"
+      },
+      "id": "T03",
+      "iteration": 1,
+      "report": 12,
+      "requirement": "FR03",
+      "rule": "Similar names must receive distinct IDs. A new card must work at checkout.",
+      "source": "/action/register · /members",
+      "title": "Register a member",
+      "elapsed": 256,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "M7, M8",
+          "expected": "M7, M8",
+          "label": "Distinct card identifiers",
+          "passed": true
+        },
+        {
+          "actual": "Yes",
+          "expected": "Yes",
+          "label": "Name and ID on the first card",
+          "passed": true
+        },
+        {
+          "actual": "7",
+          "expected": "7",
+          "label": "Borrower recorded for C4",
+          "passed": true
+        },
+        {
+          "actual": "Duplicate entry",
+          "expected": "Duplicate entry",
+          "extension": true,
+          "label": "System response",
+          "passed": true
+        },
+        {
+          "actual": "None",
+          "expected": "None",
+          "extension": true,
+          "label": "Tables changed",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:48+02:00"
+    },
+    {
+      "analysis": 16,
+      "depends": "FR03, FR07, FR02",
+      "design": 17,
+      "extension": {
+        "action": "A librarian tries to lend the free copy C4 to suspended member M6.",
+        "recovery": "Check the member record. Resolve the suspension before retrying checkout.",
+        "response": "Member suspended",
+        "title": "A member is suspended"
+      },
+      "id": "T04",
+      "iteration": 2,
+      "report": 13,
+      "requirement": "FR04",
+      "rule": "An eligible member can borrow a free copy for 14 days. The desk must reject a duplicate issue and a fourth open loan.",
+      "source": "/action/borrow · Library.run",
+      "title": "Borrow a copy",
+      "elapsed": 142,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "2026-12-15",
+          "expected": "2026-12-15",
+          "label": "Issued 1 Dec 2026 · due",
+          "passed": true
+        },
+        {
+          "actual": "Copy unavailable",
+          "expected": "Copy unavailable",
+          "label": "Desk response to borrow",
+          "passed": true
+        },
+        {
+          "actual": "1",
+          "expected": "1",
+          "label": "Open loans for C4",
+          "passed": true
+        },
+        {
+          "actual": "Loan limit reached",
+          "expected": "Loan limit reached",
+          "label": "Desk response to borrow",
+          "passed": true
+        },
+        {
+          "actual": "3",
+          "expected": "3",
+          "label": "M6 after a fourth attempt",
+          "passed": true
+        },
+        {
+          "actual": "Member suspended",
+          "expected": "Member suspended",
+          "extension": true,
+          "label": "System response",
+          "passed": true
+        },
+        {
+          "actual": "None",
+          "expected": "None",
+          "extension": true,
+          "label": "Tables changed",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:49+02:00"
+    },
+    {
+      "analysis": 18,
+      "depends": "FR04",
+      "design": 19,
+      "extension": {
+        "action": "M6 returns C4 and M1 borrows it. A librarian submits the old M6 return form again.",
+        "recovery": "Refresh Circulation and confirm that C4 is still on loan to M1.",
+        "response": "Record changed. Refresh and try again.",
+        "title": "A copy has changed hands"
+      },
+      "id": "T05",
+      "iteration": 2,
+      "report": 14,
+      "requirement": "FR05",
+      "rule": "Staff can close each loan once. Each calendar day after the saved deadline costs EGP 2.",
+      "source": "/action/return · library.fee",
+      "title": "Return a copy",
+      "elapsed": 163,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "2",
+          "expected": "2",
+          "label": "Both loans due 15 Dec",
+          "passed": true
+        },
+        {
+          "actual": "0",
+          "expected": "0",
+          "label": "On time · EGP",
+          "passed": true
+        },
+        {
+          "actual": "6",
+          "expected": "6",
+          "label": "Three days late · EGP",
+          "passed": true
+        },
+        {
+          "actual": "Record not found",
+          "expected": "Record not found",
+          "label": "Desk response to return",
+          "passed": true
+        },
+        {
+          "actual": "6",
+          "expected": "6",
+          "label": "Total after duplicate return · EGP",
+          "passed": true
+        },
+        {
+          "actual": "Record changed. Refresh and try again.",
+          "expected": "Record changed. Refresh and try again.",
+          "extension": true,
+          "label": "System response",
+          "passed": true
+        },
+        {
+          "actual": "None",
+          "expected": "None",
+          "extension": true,
+          "label": "Tables changed",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:49+02:00"
+    },
+    {
+      "analysis": 20,
+      "depends": "FR03, FR04, FR05",
+      "design": 21,
+      "extension": {
+        "action": "M1 queues for Dune before M3. A librarian submits another request for M1.",
+        "recovery": "Keep M1 first and M3 second. Review the queue before promising a pickup.",
+        "response": "Duplicate entry",
+        "title": "A reader already has a place"
+      },
+      "id": "T06",
+      "iteration": 3,
+      "report": 15,
+      "requirement": "FR06",
+      "rule": "When a copy comes back, the earliest pending request takes priority. Later requests stay in order.",
+      "source": "/action/reserve · /action/borrow",
+      "title": "Reserve a title",
+      "elapsed": 175,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "Reserved for next member",
+          "expected": "Reserved for next member",
+          "label": "Desk response to borrow",
+          "passed": true
+        },
+        {
+          "actual": "1",
+          "expected": "1",
+          "label": "Priority borrower",
+          "passed": true
+        },
+        {
+          "actual": "3",
+          "expected": "3",
+          "label": "Remaining queue",
+          "passed": true
+        },
+        {
+          "actual": "Duplicate entry",
+          "expected": "Duplicate entry",
+          "extension": true,
+          "label": "System response",
+          "passed": true
+        },
+        {
+          "actual": "None",
+          "expected": "None",
+          "extension": true,
+          "label": "Tables changed",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:49+02:00"
+    },
+    {
+      "analysis": 22,
+      "depends": "Staff access",
+      "design": 23,
+      "extension": {
+        "action": "A librarian tries to retire the last copy of an active title.",
+        "recovery": "Add a replacement first, or archive the whole title after resolving active uses and holds.",
+        "response": "Keep one copy",
+        "title": "Only one copy remains"
+      },
+      "id": "T07",
+      "iteration": 1,
+      "report": 16,
+      "requirement": "FR07",
+      "rule": "Two copies of one title must have different IDs. Lending one leaves the other available.",
+      "source": "/action/new · /action/add",
+      "title": "Manage inventory",
+      "elapsed": 140,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "2",
+          "expected": "2",
+          "label": "Distinct copy IDs",
+          "passed": true
+        },
+        {
+          "actual": "1",
+          "expected": "1",
+          "label": "Matching titles",
+          "passed": true
+        },
+        {
+          "actual": "2 · 1",
+          "expected": "2 · 1",
+          "label": "Total and available",
+          "passed": true
+        },
+        {
+          "actual": "Keep one copy",
+          "expected": "Keep one copy",
+          "extension": true,
+          "label": "System response",
+          "passed": true
+        },
+        {
+          "actual": "None",
+          "expected": "None",
+          "extension": true,
+          "label": "Tables changed",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:49+02:00"
+    },
+    {
+      "analysis": 24,
+      "depends": "FR04, FR05",
+      "design": 25,
+      "extension": {
+        "action": "After signing out, a librarian follows a saved CSV export link.",
+        "recovery": "Sign in again with a staff account before requesting a fresh export.",
+        "response": "HTTP 403",
+        "title": "The staff session has ended"
+      },
+      "id": "T08",
+      "iteration": 3,
+      "report": 17,
+      "requirement": "FR08",
+      "rule": "The active count must follow checkout and return. The CSV must retain the completed loan.",
+      "source": "/reports · /export.csv",
+      "title": "Reconcile reports",
+      "elapsed": 132,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "5",
+          "expected": "5",
+          "label": "Initial open loans",
+          "passed": true
+        },
+        {
+          "actual": "6",
+          "expected": "6",
+          "label": "After issue",
+          "passed": true
+        },
+        {
+          "actual": "6",
+          "expected": "6",
+          "label": "CSV borrower for C4",
+          "passed": true
+        },
+        {
+          "actual": "5",
+          "expected": "5",
+          "label": "After return",
+          "passed": true
+        },
+        {
+          "actual": "2026-12-01",
+          "expected": "2026-12-01",
+          "label": "CSV retains return date",
+          "passed": true
+        },
+        {
+          "actual": "HTTP 403",
+          "expected": "HTTP 403",
+          "extension": true,
+          "label": "System response",
+          "passed": true
+        },
+        {
+          "actual": "None",
+          "expected": "None",
+          "extension": true,
+          "label": "Tables changed",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:49+02:00"
+    },
+    {
+      "analysis": null,
+      "depends": "T04, T05",
+      "design": null,
+      "extension": null,
+      "id": "Q01",
+      "iteration": 0,
+      "report": 7,
+      "requirement": "NFR01",
+      "rule": "Reopen the same local database in a fresh app instance and verify the returned loan. Check physical disconnection separately on the laptop.",
+      "source": "create_app · SQLite",
+      "title": "Offline persistence",
+      "elapsed": 80,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "6 · 2026-12-01",
+          "expected": "6 · 2026-12-01",
+          "label": "Reopened C4 loan · member and return date",
+          "passed": true
+        },
+        {
+          "actual": "ok",
+          "expected": "ok",
+          "label": "SQLite integrity",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:49+02:00"
+    },
+    {
+      "analysis": null,
+      "depends": "Staff roles",
+      "design": null,
+      "extension": null,
+      "id": "Q02",
+      "iteration": 0,
+      "report": 7,
+      "requirement": "NFR02",
+      "rule": "Guests cannot issue loans. Librarians cannot open the audit log or restore a snapshot.",
+      "source": "app.staff · /action/restore",
+      "title": "Access control",
+      "elapsed": 190,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "403",
+          "expected": "403",
+          "label": "Visitor checkout",
+          "passed": true
+        },
+        {
+          "actual": "200",
+          "expected": "200",
+          "label": "Librarian desk",
+          "passed": true
+        },
+        {
+          "actual": "403",
+          "expected": "403",
+          "label": "Librarian audit access",
+          "passed": true
+        },
+        {
+          "actual": "403",
+          "expected": "403",
+          "label": "Librarian restore",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:49+02:00"
+    },
+    {
+      "analysis": null,
+      "depends": "FR02, FR04",
+      "design": null,
+      "extension": null,
+      "id": "Q03",
+      "iteration": 0,
+      "report": 7,
+      "requirement": "NFR03",
+      "rule": "Two clients request the same copy for reading and borrowing at once. Exactly one request may succeed.",
+      "source": "BEGIN IMMEDIATE · Library.run",
+      "title": "Concurrent requests",
+      "elapsed": 80,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "302 · Copy unavailable, 302 · Saved",
+          "expected": "302 · Copy unavailable, 302 · Saved",
+          "label": "Simultaneous desk decisions",
+          "passed": true
+        },
+        {
+          "actual": "1",
+          "expected": "1",
+          "label": "Open uses of C4",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:50+02:00"
+    },
+    {
+      "analysis": null,
+      "depends": "FR01",
+      "design": null,
+      "extension": null,
+      "id": "Q04",
+      "iteration": 0,
+      "report": 7,
+      "requirement": "NFR04",
+      "rule": "Search for the same topic in English and Arabic. Compare book IDs and check right-to-left rendering.",
+      "source": "catalog.tokens · /action/lang",
+      "title": "Bilingual search",
+      "elapsed": 178,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "Yes",
+          "expected": "Yes",
+          "label": "Clean Code in both searches",
+          "passed": true
+        },
+        {
+          "actual": "3, 7, 9, 15, 17",
+          "expected": "3, 7, 9, 15, 17",
+          "label": "Same set of book IDs",
+          "passed": true
+        },
+        {
+          "actual": "Yes",
+          "expected": "Yes",
+          "label": "Right-to-left catalog",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:50+02:00"
+    },
+    {
+      "analysis": null,
+      "depends": "Administrator",
+      "design": null,
+      "extension": null,
+      "id": "Q05",
+      "iteration": 0,
+      "report": 7,
+      "requirement": "NFR05",
+      "rule": "Restore the original member and loan records after a temporary change. Check every original ID and field.",
+      "source": "/backup · /action/restore",
+      "title": "Backup recovery",
+      "elapsed": 91,
+      "passed": true,
+      "rows": [
+        {
+          "actual": "7, 9",
+          "expected": "7, 9",
+          "label": "Members and loans after changes",
+          "passed": true
+        },
+        {
+          "actual": "6, 8",
+          "expected": "6, 8",
+          "label": "Restored members and loans",
+          "passed": true
+        },
+        {
+          "actual": "Yes",
+          "expected": "Yes",
+          "label": "Every original field matches",
+          "passed": true
+        }
+      ],
+      "time": "2026-12-17T02:30:50+02:00"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio · Diagram editor</title>
+<style>
+*{box-sizing:border-box}body{background:#edf4fa;color:#142e41;font:16px "Segoe UI",sans-serif;margin:0}
+header,form{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 3vw;background:white}
+header{background:#142e41;color:white}strong{font-size:22px;letter-spacing:-.6px;margin-right:12px}
+button,select,textarea,label{font:inherit;cursor:pointer;background:white;color:#142e41;border:1px solid #b7cad4;border-radius:6px;padding:8px 12px}
+select{flex:1;min-width:200px;max-width:100%}button{background:#006d64;color:white;border:none;font-weight:600}
+button:disabled{background:#597182;cursor:default}textarea{cursor:text;flex:1;padding:7px;min-width:240px}
+main{margin:18px auto;width:min(96vw,calc((100vh - 200px)*1.535));min-width:min(860px,96vw);background:white;box-shadow:0 3px 12px #142e4115}
+svg{width:100%;display:block}g.edit:hover,g.selected{cursor:pointer;outline:2px solid #098d7f}g.selected text{fill:#b54625}
+p{margin:0;max-width:340px;font-size:14px;color:#597182}
+.preview header,.preview form{display:none}.preview main{width:100%;min-width:0;margin:0;box-shadow:none;pointer-events:none}
+.preview{overflow:hidden;background:white}
+.insert{cursor:copy}.insert:hover circle{fill:#ac4116}.insert:hover text{fill:white}
+#hint{max-width:315px}#add[aria-pressed=true]{background:#ac4116}
+@media print{.insert{display:none}}
+@media print{@page{size:landscape;margin:5mm}header,form{display:none}main{width:100%;box-shadow:none;margin:0}g.selected{outline:none}g.selected text{fill:inherit}}
+</style>
+<header><strong>Folio</strong><select id="pages" aria-label="Diagram"></select><label>Open saved file<input hidden type="file" accept=".drawio" id="openfile"></label><button id="save">Save .drawio</button><button id="printPage">Print page</button></header>
+<form><p id="hint">Choose a label to edit it. Save all 25 pages as a new file before closing.</p><textarea id="labelText" aria-label="Selected label" rows="2" disabled></textarea><button id="apply" disabled>Apply</button><button type="button" id="add" aria-pressed="false">Insert action</button><button type="button" id="undo" disabled>Undo</button><button type="button" id="redo" disabled>Redo</button></form>
+<main><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 860" id="canvas"></svg></main>
+<script type="application/xml" id="source">__ATLAS__</script>
+<script>
+const el=id=>document.getElementById(id), svg=el("canvas"), select=el("pages"), field=el("labelText")
+const parser=new DOMParser(), xml=parser.parseFromString(el("source").textContent,"application/xml")
+const diagrams=[...xml.querySelectorAll("diagram")], historyStack=[], redoStack=[]
+const cells=d=>[...d.querySelectorAll("mxCell[value]")]
+const originals=diagrams.map(d=>d.cloneNode(true))
+let selected,dirty=false,inserting=false
+const slots=["11","13","20","38","40"]
+const snapshot=()=>[select.selectedIndex,diagrams[select.selectedIndex].cloneNode(true)]
+function change(){
+ historyStack.push(snapshot())
+ if(historyStack.length>80)historyStack.shift()
+ redoStack.length=0
+ dirty=true
+}
+function restore(from,to){
+ if(!from.length)return
+ const [index,diagram]=from.pop()
+ select.selectedIndex=index
+ to.push(snapshot())
+ diagrams[index].replaceWith(diagram)
+ diagrams[index]=diagram
+ inserting=false
+ dirty=true
+ render()
+}
+// Split only horizontal connectors with room between the existing activity nodes.
+function addAction(page,id,label){
+ const edge=page.querySelector('mxCell[id="'+id+'"]')
+ const target=edge.querySelector('[as="targetPoint"]')
+ const start=+edge.querySelector('[as="sourcePoint"]').getAttribute('x')
+ const end=+target.getAttribute('x'),y=+target.getAttribute('y')
+ const x=(start+end)/2+(['13','20'].includes(id)?28:0)
+ const outgoing=edge.cloneNode(true)
+ outgoing.setAttribute("id","out-"+id)
+ outgoing.querySelector('[as="sourcePoint"]').setAttribute('x',x+51)
+ target.setAttribute('x',x-51)
+ const action=page.querySelector('mxCell[id="10"]').cloneNode(true)
+ action.setAttribute("id","action-"+id)
+ action.setAttribute("value",label)
+ action.setAttribute("style","rounded=1;fontSize=15;fontFamily=Helvetica;fontStyle=1;strokeWidth=1.5;strokeColor=#006D64;fillColor=#DDF4ED;fontColor=#142E41;align=center;")
+ for(const [key,value] of Object.entries({x:x-51,y:y-24,width:102,height:48}))action.firstElementChild.setAttribute(key,value)
+ edge.parentNode.append(action,outgoing)
+}
+function drawSlots(){
+ const diagram=diagrams[select.selectedIndex]
+ for(const id of slots){
+  if(diagram.querySelector('[id="action-'+id+'"]'))continue
+  const [a,b]=diagram.querySelector('mxCell[id="'+id+'"]').firstElementChild.children
+  const x=(+a.getAttribute('x') + +b.getAttribute('x'))/2
+  const group=draw(svg,'g',{class:'insert',role:'button',tabindex:0,'aria-label':'Insert action on connector '+id,transform:'translate('+x+' '+a.getAttribute('y')+')'})
+  draw(group,'circle',{r:17,fill:'#006d64',stroke:'white','stroke-width':2})
+  draw(group,'text',{y:8,fill:'white','font-size':26,'text-anchor':'middle'},'+')
+  group.onclick=()=>{
+   change()
+   addAction(diagram,id,"New action")
+   inserting=false
+   render()
+   svg.querySelector('[data-cell="action-'+id+'"]').onclick()
+   field.select()
+  }
+  group.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();group.onclick()}}
+ }
+}
+function draw(parent,tag,attrs,text=""){
+ const obj=document.createElementNS(svg.namespaceURI,tag)
+ for(const [key,value] of Object.entries(attrs))obj.setAttribute(key,value)
+ obj.textContent=text
+ parent.append(obj)
+ return obj
+}
+function render(){
+ selected=null
+ field.disabled=el('apply').disabled=true
+ el('undo').disabled=!historyStack.length
+ el('redo').disabled=!redoStack.length
+ el('add').hidden=select.selectedIndex>1
+ el('add').setAttribute("aria-pressed",inserting)
+ el('add').textContent=inserting?"Cancel":"Insert action"
+ el('hint').textContent=inserting?"Choose a + on a long arrow, then name the new action.":"Choose a label to edit it. Save all 25 pages as a new file before closing."
+ field.value=""
+ svg.replaceChildren()
+ for(const c of cells(diagrams[select.selectedIndex])){
+  const style=Object.fromEntries(c.getAttribute('style').split(';').map(t=>t.split('=')))
+  const g=c.firstElementChild, label=c.getAttribute("value")
+  const a=(key)=>+g.getAttribute(key)
+  const x=a("x"), y=a("y"), w=a("width"), h=a("height")
+  const p=draw(svg,"g",{stroke:style.strokeColor,"stroke-width":style.strokeWidth,fill:style.fillColor||'none'})
+  if(c.hasAttribute("edge")){
+   const pt=t=>[+t.getAttribute("x"),+t.getAttribute("y")]
+   const points=[pt(g.children[0]),...[...g.querySelectorAll("Array mxPoint")].map(pt),pt(g.children[1])]
+   draw(p,"polyline",{points:points.join(' '),"stroke-dasharray":style.dashed==="1"?"6 5":"none"})
+   if(style.endArrow!=="none"){
+    const [u,v]=points.at(-1), [a,b]=points.at(-2)
+    draw(p,"polyline",{points:"-10,-4 0,0 -10,4",transform:"translate("+u+","+v+") rotate("+Math.atan2(v-b,u-a)*180/Math.PI+")",fill:style.endArrow==="open"?"none":style.strokeColor})
+   }
+   continue
+  }
+  if('ellipse' in style)draw(p,"ellipse",{cx:x+w/2,cy:y+h/2,rx:w/2,ry:h/2})
+  else if("rhombus" in style)draw(p,"polygon",{points:[[x,y+h/2],[x+w/2,y],[x+w,y+h/2],[x+w/2,y+h]].join(" ")})
+  else if(style.shape==="triangle")draw(p,"polygon",{points:[[x,y+h],[x+w/2,y],[x+w,y+h]].join(" ")})
+  else draw(p,"rect",{x,y,width:w,height:h,rx:style.rounded==="1"?9:0})
+  if(!label)continue
+  p.classList.add('edit')
+  p.dataset.cell=c.getAttribute('id')
+  const size=+style.fontSize, lines=label.split('\n'),left=style.align==="left"
+  draw(p,"rect",{x,y,width:w,height:h,fill:"transparent",stroke:"none"})
+  lines.forEach((s,i)=>{
+   const t=draw(p,"text",{x:x+(left?4:w/2),y:y+h/2+size*(.34+(i-(lines.length-1)/2)*1.2),stroke:"none",fill:style.fontColor,"text-anchor":left?"start":"middle","font-family":"Arial","font-size":size,"font-weight":style.fontStyle==="1"?"bold":"normal"},s)
+   if(t.getComputedTextLength()>w-6){t.setAttribute("textLength",w-6);t.setAttribute("lengthAdjust","spacingAndGlyphs")}
+  })
+  p.onclick=()=>{
+    if(inserting)return
+    svg.querySelector('.selected')?.classList.remove('selected')
+    p.classList.add('selected')
+    selected=c
+    field.disabled=el('apply').disabled=false
+    field.value=label
+    field.focus()
+  }
+ }
+ if(inserting)drawSlots()
+}
+diagrams.forEach((d,i)=>select.add(new Option(d.getAttribute("name"),i)))
+const query=new URLSearchParams(location.search), page=Number(query.get("page"))
+if(Number.isInteger(page)&&page>=1&&page<=diagrams.length)select.selectedIndex=page-1
+if(query.has('preview'))document.body.classList.add("preview")
+select.onchange=()=>{inserting=false;render()}
+el("add").onclick=()=>{inserting=!inserting;render()}
+document.querySelector("form").onsubmit=e=>{
+ e.preventDefault()
+ if(!selected)return
+ const v=field.value.trim(), old=selected.getAttribute("value")
+ const inserted=selected.getAttribute("id").startsWith("action-")
+ if(!v||v.split("\n").length>(inserted?2:old.split("\n").length))return alert("Keep the original line count or use fewer lines. New actions allow two lines.")
+ change()
+ selected.setAttribute("value",v)
+ dirty=true
+ render()
+}
+el("undo").onclick=()=>restore(historyStack,redoStack)
+el("redo").onclick=()=>restore(redoStack,historyStack)
+el("save").onclick=()=>{
+ const a=document.createElement("a")
+ a.href=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(xml)],{type:"application/xml"}))
+ a.download="Folio-edited.drawio"
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ dirty=false
+}
+el("printPage").onclick=()=>{render();window.print()}
+el("openfile").onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file||dirty&&!confirm("Discard unsaved edits?"))return
+ const other=parser.parseFromString(await file.text(),"application/xml")
+ const incoming=[...other.querySelectorAll('diagram')]
+ const next=originals.map(d=>d.cloneNode(true))
+ // Reconstruct approved geometry locally. Only read text from imported cells.
+ if(incoming.length!==next.length)return alert("Open a file saved by this Folio editor.")
+ for(const [i,source] of incoming.entries()){
+  const values=new Map(cells(source).map(c=>[c.getAttribute("id"),c.getAttribute("value")]))
+  if(i<2)for(const id of slots)if(values.has("action-"+id))addAction(next[i],id,values.get("action-"+id))
+  const target=cells(next[i])
+  if(source.id!==next[i].id||values.size!==target.length||target.some(c=>!values.has(c.getAttribute("id"))))return alert("The document does not match the Folio atlas.")
+  target.forEach(c=>c.setAttribute("value",values.get(c.getAttribute("id"))))
+ }
+ next.forEach((d,i)=>{diagrams[i].replaceWith(d);diagrams[i]=d})
+ historyStack.length=0
+ redoStack.length=0
+ inserting=false
+ e.target.value=""
+ dirty=false
+ render()
+}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+render()
+</script></html>

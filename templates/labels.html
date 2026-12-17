@@ -1,0 +1,43 @@
+{% set ar=session.get('lang') %}
+{% macro t(en,arabic) %}{{arabic if ar else en}}{% endmacro %}
+<!doctype html>
+<html lang="{{'ar' if ar else 'en'}}" dir="{{'rtl' if ar else 'ltr'}}">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/static/folio.svg">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Folio · {{t('Copy labels','ملصقات النسخ')}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/labels.css">
+  <script defer src="/static/lucide.min.js"></script>
+  <script defer src="/static/ui.js"></script>
+</head>
+<body class="{{'light' if session.dark else 'dark'}}">
+  <header>
+    <a href="/" class="brand"><img src="/static/folio.svg" alt="">Folio</a>
+    <a href="/catalog" class="btn">{{t('Back to catalog','العودة للفهرس')}}</a>
+  </header>
+  <main>
+    <section>
+      <h1>{{t('Copy labels','ملصقات النسخ')}}</h1>
+      <p>{{t('Filter the sheet before printing, or save a single QR image to use at the circulation desk.','صفِّ الملصقات قبل الطباعة أو احفظ صورة رمز واحد لاستخدامها في الإعارة.')}}</p>
+      <div class="actions loan-tools">
+        <input id="label-filter" type="search" aria-label="{{t('Filter labels','تصفية الملصقات')}}" placeholder="{{t('Title or exact copy ID','العنوان أو رقم النسخة بالكامل')}}">
+        <output id="label-count" aria-live="polite"></output>
+        <button class="primary" id="print-labels" onclick="window.print()" disabled><i data-lucide="printer"></i>{{t('Print visible labels','طباعة الملصقات الظاهرة')}}</button>
+      </div>
+    </section>
+    <div class="labels">
+      {% for item in items %}
+      <article class="label" data-copy="C{{item.id}}" dir="ltr">
+        <img src="/qr/C{{item.id}}" alt="C{{item.id}}" class="qr">
+        <div>
+          <small>FOLIO · C{{item.id}}</small>
+          <strong>{{item.title}}</strong>
+          <button type="button" data-qr="C{{item.id}}"><i data-lucide="download"></i> PNG</button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </main>
+</body></html>

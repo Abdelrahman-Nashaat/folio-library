@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.500
+In rehearsal mode, we open the engineering lab. Each check uses a temporary database, so the library at the desk stays unchanged.
+
+00:00:08.500 --> 00:00:16.333
+Select test four and run it. Compare the expected due date with the actual result, then inspect the rejected duplicate loan.
+
+00:00:16.333 --> 00:00:25.667
+Run the eight functional and five quality checks. The saved verification record includes sixty-two observations across these thirteen scenarios.
+
+00:00:25.667 --> 00:00:35.500
+The first quality check closes and reopens a temporary database. It finds the same borrower and return date, and the database integrity check succeeds.
+
+00:00:35.500 --> 00:00:46.000
+The second check verifies that guests cannot check out books. A librarian can open the desk, while audit access and restoration remain restricted to administrators.
+
+00:00:46.000 --> 00:00:55.833
+Open test five. An old return form arrives after another member has borrowed the copy. The system must reject the old form without changing any table.
+
+00:00:55.833 --> 00:01:03.333
+The concurrency check sends reading and borrowing requests for the same copy. Only one of the two clients can succeed.
+
+00:01:03.333 --> 00:01:13.500
+The fourth check compares the results for coding and programming after a language switch. The direction changes to right to left and the same five title identifiers remain.
+
+00:01:13.500 --> 00:01:23.833
+The fifth check saves six members and eight loans. After adding a member and a loan, it restores the backup and compares every original field. The records match.
+
+00:01:23.833 --> 00:01:31.333
+Change the loan period to twenty-one days. The first loan keeps its original deadline. The second gets the later date.
+
+00:01:31.333 --> 00:01:39.333
+Both books come back on December eighteenth. The first loan costs six pounds in late fees. The second is on time.
+
+00:01:39.333 --> 00:01:50.333
+To adopt this policy, the team would update requirement four, revise the checkout test and review the sequence diagrams. We would run regression checks before merging the change.
+
+00:01:50.333 --> 00:01:59.500
+Save the observations as JSON or print the five-page record. The last two pages document the alternative interactions and their recovery steps.

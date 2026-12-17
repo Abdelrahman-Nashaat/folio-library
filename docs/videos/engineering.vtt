@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.167
+In the public repository, start with the README. The Flask routes are in app dot py, the lending rules in library dot py, and search in catalog dot py.
+
+00:00:10.167 --> 00:00:20.833
+The browser displays a form. Flask verifies the staff role. The service makes the lending decision, and SQLite stores the result. Each layer has a distinct job.
+
+00:00:20.833 --> 00:00:31.167
+The member number can come from a keyboard, a camera or a QR image. All three paths use the same checkout rules, so changing the scanner leaves lending logic untouched.
+
+00:00:31.167 --> 00:00:41.833
+The copy identifier links a loan to a specific item. The member identifier links it to a borrower. A return fills in the return date and preserves the original record.
+
+00:00:41.833 --> 00:00:50.833
+This unique index covers rows with an empty return date. It blocks a second open loan for a copy while allowing any number of completed loans.
+
+00:00:50.833 --> 00:01:01.167
+Flask starts a write transaction before the checks. On success, the loan, queue update and audit entry commit together. A rejected operation rolls back.
+
+00:01:01.167 --> 00:01:10.833
+The public catalog returns JSON. Loan records and QR images require staff access. Only the administrator can download a signed snapshot.
+
+00:01:10.833 --> 00:01:22.000
+We build a word profile from titles, authors, categories and keywords. Term frequency measures repetition. Inverse document frequency gives more weight to rarer terms.
+
+00:01:22.000 --> 00:01:32.667
+Cosine similarity compares the direction of two profiles. A shared, distinctive programming term helps Refactoring rank above a novel after Noor borrows Clean Code.

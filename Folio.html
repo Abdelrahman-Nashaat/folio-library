@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Folio · Project guide</title>
+  <link rel="icon" href="static/folio.svg">
+  <link rel="stylesheet" href="static/guide.css">
+  <script defer src="static/lucide.min.js"></script>
+  <script defer src="static/guide.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="static/folio.svg" alt="">Folio</a>
+  <nav aria-label="Project">
+    <a href="#phases">Project phases</a>
+    <a href="#cases">Use cases</a>
+    <a href="#quality">Quality checks</a>
+  </nav>
+  <a class="btn" href="docs/slides/Folio.pptx"><i data-lucide="presentation"></i>Slides</a>
+</header>
+<main>
+  <div class="panorama">
+    <div class="label">Tanta University &nbsp; / &nbsp; CCE 418</div>
+    <h1>Library management system</h1>
+    <div class="actions">
+      <button class="primary" data-film="Tour"><i data-lucide="play"></i>Watch tour <span>0:25</span></button>
+      <a class="btn" href="videos.html"><i data-lucide="list-video"></i>Video library</a>
+      <a class="btn" href="docs/report/Folio.pdf" target="_blank" rel="noopener"><i data-lucide="book-open"></i>Report</a>
+    </div>
+  </div>
+  <div class="layout">
+    <section id="phases">
+      <h2>Project phases</h2>
+      <div class="entries"></div>
+    </section>
+    <section id="cases">
+      <h2>Use cases</h2>
+      <p>Follow a requirement through the actor’s actions, the object interactions and the acceptance test.</p>
+      <div class="entries"></div>
+    </section>
+    <section id="quality">
+      <h2>Quality checks</h2>
+      <p>Five checks cover the behavior of the system across use cases.</p>
+      <div class="entries"></div>
+    </section>
+    <aside>
+      <div id="viewer">
+        <div class="modelbar">
+          <label for="models">UML atlas</label>
+          <select id="models"></select>
+          <button type="button" class="enlarge" aria-label="Enlarge diagram" title="Enlarge diagram"><i data-lucide="maximize-2"></i></button>
+          <a class="btn" id="edit" target="_blank" rel="noopener"><i data-lucide="pencil-line"></i>Edit</a>
+        </div>
+        <iframe title="UML diagram preview" tabindex="-1"></iframe>
+        <div class="notes">
+          <div class="label" id="context"></div>
+          <h3 id="selection"></h3>
+          <p id="description"></p>
+          <div id="references" class="actions"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <section id="demo">
+    <div>
+      <h2>Live demonstration</h2>
+      <p>Open <b>Rehearse.cmd</b> in the project folder on a Windows laptop with Python 3.13. Sign in as administrator with the demo PIN <b>4180</b>. Open <b>Rehearsal</b> and choose <b>Live checkout</b> or <b>Engineering lab</b>. Restart the rehearsal to reset the sample data.</p>
+    </div>
+    <button data-film="Worlds"><i data-lucide="play"></i>Explore Worlds <span>0:15</span></button>
+  </section>
+</main>
+<footer>
+  <a href="docs/report/Folio.docx">Editable report</a>
+  <a href="docs/uml/Folio.pdf" target="_blank" rel="noopener">UML atlas</a>
+  <a href="docs/uml/Folio.drawio">draw.io file</a>
+  <a href="docs/Acceptance.pdf" target="_blank" rel="noopener">Acceptance record</a>
+  <a href="docs/verification.txt" target="_blank" rel="noopener">Test log</a>
+</footer>
+<dialog aria-label="Media viewer">
+  <button aria-label="Close" class="close"><i data-lucide="x"></i></button>
+  <video controls hidden playsinline></video>
+  <iframe hidden title="Enlarged diagram"></iframe>
+</dialog>
+</body>
+</html>

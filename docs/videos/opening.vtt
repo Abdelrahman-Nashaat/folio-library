@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.167
+Welcome to Folio, our library management system for Software Engineering at Tanta University. We’ll follow a book from a reader’s search to its return.
+
+00:00:09.167 --> 00:00:18.667
+Suppose two readers ask for Clean Code. The catalog lists two copies. One is already on loan. Can the other reader take the remaining copy home?
+
+00:00:18.667 --> 00:00:27.500
+A visitor may already be reading it inside the library. A member may also be waiting for pickup. Counting titles alone gives the wrong answer.
+
+00:00:27.500 --> 00:00:38.500
+Our solution tracks each physical copy. Visitors can discover books, members can borrow, librarians manage the desk, and administrators can audit and recover records.
+
+00:00:38.500 --> 00:00:47.333
+We’ll start with the requirements and costs, demonstrate the working system, explain its diagrams and code, and test what happens when a rule changes.

@@ -1,0 +1,527 @@
+/* A CSS 3D gallery uses the same jackets as the shelf, including custom editions. */
+#exhibit {
+  width: 100%;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: #061116;
+  padding: 0;
+  color: #fff5e3;
+  --ink: #fff5e3;
+  --gold: #ffda9b;
+  --muted: #ccc8c2;
+  --line: #fff4;
+  --paper: #0a1117;
+  --stage: #18242d;
+}
+#exhibit::backdrop {
+  background: #070e11;
+}
+.hall {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100%;
+  min-height: 620px;
+  background:
+    linear-gradient(
+      #020607ab,
+      transparent 23%,
+      #04090925 35%,
+      transparent 48%,
+      #050e1359 61%,
+      #060e13d4 77%,
+      #04090cef
+    ),
+    url(art/gallery.webp) center top/cover;
+  --width: min(26vh, 18vw);
+  --offset: min(21vw, 31vh);
+  --gap: min(13vw, 22vh);
+}
+.hall-bar,
+.hall-logo,
+.hall-tools,
+.hall-nav,
+.hall-meta,
+.hall-category {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+.hall-bar {
+  justify-content: space-between;
+  position: absolute;
+  inset: 0 4.2vw auto;
+  height: 12%;
+  z-index: 15;
+}
+.hall-logo {
+  font: 500 36px/1 var(--serif);
+  letter-spacing: -0.04em;
+  text-shadow: 0 1px 12px #0008;
+}
+.hall-logo i {
+  height: 25px;
+  width: 1px;
+  background: #fff5;
+  margin-inline: 5px;
+}
+.hall-logo span {
+  font: 650 12px/1.5 var(--ui);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hall-logo img {
+  width: 41px;
+}
+.hall-tools button,
+.hall-nav button {
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fff5;
+  background: #06121870;
+  backdrop-filter: blur(9px);
+}
+.hall-tools button:hover,
+.hall-nav button:hover,
+.hall-tools button[aria-pressed="true"] {
+  background: var(--gold);
+  color: #120d08;
+}
+.hall .hall-tools svg,
+.hall-nav svg {
+  width: 20px;
+  height: 20px;
+}
+.rack {
+  position: absolute;
+  inset: 11% 0 31%;
+  z-index: 1;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+  direction: ltr;
+}
+.rack:active {
+  cursor: grabbing;
+}
+.rack .binding {
+  --x: calc(var(--side) * (var(--offset) + (var(--depth) - 1) * var(--gap)));
+  --angle: calc(var(--side) * -40deg);
+  --size: calc(0.94 - 0.11 * var(--depth));
+  --thick: calc(var(--width) * 0.095);
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  width: var(--width);
+  aspect-ratio: 2/3;
+  display: block;
+  border: none;
+  padding: 0;
+  border-radius: 4px;
+  background: #422e1f;
+  transform: translate(-50%, -50%) translateX(var(--x)) perspective(1400px)
+    rotateY(var(--angle)) scale(var(--size));
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.19, 0.86, 0.16, 1);
+  box-shadow: 0 24px 34px #02050799;
+}
+.binding[data-offset="0"] {
+  --size: 1.06;
+  --angle: 0deg;
+}
+.binding .cover {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px 7px 7px 3px;
+  transform: translateZ(var(--thick));
+  box-shadow: inset 0 0 0 1px #fff4;
+  pointer-events: none;
+  filter: brightness(calc(1.04 - var(--depth) * 0.107));
+  transition: filter 0.4s;
+}
+.binding:hover .cover {
+  filter: brightness(1.14);
+}
+.binding:after,
+.binding .gilt {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--thick);
+  display: block;
+  pointer-events: none;
+}
+.binding:after {
+  content: "";
+  right: 0;
+  transform-origin: right;
+  transform: rotateY(90deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #f5e8cb,
+    #baa68a 1px,
+    #efe3cd 2px
+  );
+  border-block: 4px solid #583c29;
+}
+.binding .gilt {
+  left: 0;
+  transform-origin: left;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, #362821, #76533d 42%, #2a140e);
+  color: #ffd492;
+  font: 500 calc(var(--width) * 0.06)/1 var(--serif);
+  writing-mode: vertical-rl;
+  padding: 15% 0;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px #f6d08266;
+}
+.binding .gilt:after,
+.binding .gilt:before {
+  content: "";
+  position: absolute;
+  top: 7%;
+  width: 100%;
+  height: 4px;
+  border-block: 1px solid #ffe69d;
+}
+.binding .gilt:after {
+  top: auto;
+  bottom: 7%;
+}
+.binding:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #161617;
+  transform: translateZ(-1px);
+  border-radius: 3px;
+  box-shadow: 0 10px 30px #0009;
+}
+.binding .cover:not(.custom) {
+  -webkit-box-reflect: below 5px linear-gradient(transparent 88%, #0002);
+}
+.binding[aria-current="true"] .cover {
+  box-shadow:
+    0 0 1px 1px #ffecaa80,
+    0 0 60px #ffd99a42;
+}
+.hall-info {
+  position: absolute;
+  top: 66%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(86%, 960px);
+  text-align: center;
+  z-index: 2;
+  text-shadow: 0 2px 9px #000a;
+}
+.hall-category {
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.21em;
+  color: var(--gold);
+}
+.hall-category:before,
+.hall-category:after {
+  content: "";
+  height: 1px;
+  width: 40px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.hall-info h2 {
+  font: 450 clamp(36px, min(4.4vw, 7vh), 76px)/1.05 var(--serif);
+  margin: 1.2vh auto 0.9vh;
+  padding: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+}
+.hall-info h2.verbose {
+  font-size: clamp(22px, min(3vw, 5vh), 56px);
+}
+.hall-meta {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.hall-meta i {
+  width: 4px;
+  height: 4px;
+  background: #fff9;
+  border-radius: 50%;
+}
+.hall-meta strong {
+  font-size: 13px;
+  color: #9feabe;
+}
+.hall-meta strong.out {
+  color: #ffca98;
+}
+.hall-meta span {
+  max-width: 55%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hall-info .hall-tools {
+  margin-top: 2vh;
+}
+#open-title {
+  width: auto;
+  border-radius: 28px;
+  padding: 0 24px;
+  background: #fff6e3;
+  color: #15120d;
+  gap: 18px;
+}
+#open-title:hover {
+  background: var(--gold);
+}
+.hall-nav {
+  position: absolute;
+  inset: auto 0 2.6%;
+  font-size: 13px;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  gap: 20px;
+  z-index: 4;
+}
+.hall-nav input {
+  appearance: none;
+  background: transparent;
+  width: min(31vw, 420px);
+  cursor: pointer;
+  border: none;
+  border-radius: 0;
+  padding: 10px 0;
+}
+.hall-nav input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--gold) var(--played),
+    #fff5 var(--played)
+  );
+}
+.hall-nav input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--gold);
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  margin-top: -4px;
+  box-shadow: 0 0 14px #ffdd8977;
+}
+.hall-nav button {
+  height: 37px;
+  width: 37px;
+}
+@media (max-width: 1080px) {
+  header:not(.staff) nav:has([data-exhibit]) {
+    gap: 16px;
+  }
+  header:not(.staff) nav:has([data-exhibit]) svg {
+    display: none;
+  }
+}
+@media (max-width: 840px) {
+  .hall {
+    --width: min(32vw, 26vh);
+    --offset: 36vw;
+    --gap: 24vw;
+  }
+  .hall-info h2.verbose {
+    font-size: min(4vw, 4vh);
+  }
+}
+@media (max-height: 760px) {
+  .hall-info {
+    top: 64.5%;
+  }
+  .hall-info h2 {
+    font-size: min(5vw, 6vh);
+  }
+  .hall-info .hall-tools {
+    margin-top: 1.5vh;
+  }
+  .hall-nav {
+    bottom: 2%;
+  }
+}
+@media (max-width: 680px) {
+  header:not(.staff) nav:has([data-exhibit]) {
+    gap: 6px;
+  }
+  header:not(.staff) nav:has([data-exhibit]) :is(a, button) {
+    font-size: clamp(10px, 3vw, 13px);
+  }
+  .hall {
+    --width: min(51vw, 24vh);
+    --offset: 53vw;
+    --gap: 37vw;
+    background-position: center;
+  }
+  .hall-logo {
+    font-size: 28px;
+    gap: 6px;
+  }
+  .hall-logo span {
+    font-size: 10px;
+  }
+  .hall-logo img {
+    width: 31px;
+  }
+  .hall-bar .hall-tools {
+    gap: 6px;
+  }
+  .hall-bar .hall-tools button {
+    width: 36px;
+    height: 36px;
+  }
+  .hall-bar svg {
+    width: 16px;
+  }
+  .hall-info {
+    top: 63%;
+    width: 95%;
+  }
+  .hall-info h2 {
+    font-size: min(8vw, 5vh);
+  }
+  .hall-info h2.verbose {
+    white-space: normal;
+    text-wrap: balance;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-size: min(5.6vw, 3.6vh);
+  }
+  .hall-meta {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .hall-info .hall-tools {
+    margin-top: 1.6vh;
+  }
+  .hall-nav {
+    gap: 12px;
+  }
+  .hall-nav input {
+    width: 40vw;
+  }
+  .hall-category {
+    font-size: 10px;
+  }
+  .binding .custom {
+    font-size: 16px;
+  }
+}
+@media (max-width: 360px) {
+  nav:has([data-exhibit]) #surprise {
+    font-size: 0;
+    gap: 0;
+  }
+  header:not(.staff) nav:has([data-exhibit]) #surprise svg {
+    display: block;
+    width: 18px;
+  }
+  .hall-logo span,
+  .hall-logo i {
+    display: none;
+  }
+}
+@media (max-height: 619px) {
+  .hall {
+    min-height: 500px;
+    --width: min(46vw, 22dvh);
+  }
+  .hall-info {
+    top: 61%;
+  }
+  .hall-info .hall-tools button {
+    height: 36px;
+    min-height: 0;
+  }
+  .hall-info .hall-tools {
+    margin-top: 6px;
+  }
+  .hall-category {
+    font-size: 10px;
+  }
+}
+@media (max-height: 530px) and (min-width: 500px) {
+  .hall {
+    min-height: 305px;
+    --width: min(22vw, 35dvh);
+    --offset: 24vw;
+    --gap: 21vw;
+    background-position: center;
+  }
+  .hall-bar {
+    height: 18%;
+  }
+  .hall-logo {
+    font-size: 25px;
+  }
+  .hall-logo img {
+    width: 30px;
+  }
+  .hall-bar .hall-tools button {
+    height: 34px;
+    width: 34px;
+  }
+  .rack {
+    inset: 14% 42% 19% 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, black 75%, transparent);
+  }
+  .rack .binding {
+    top: 50%;
+  }
+  .hall-info {
+    top: 48%;
+    left: 75%;
+    width: 46%;
+    transform: translate(-50%, -50%);
+  }
+  .hall-info h2,
+  .hall-info h2.verbose {
+    font-size: min(4vw, 8vh);
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .hall-meta {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .hall-nav {
+    bottom: 3%;
+  }
+  #open-title {
+    padding-inline: 14px;
+    font-size: 13px;
+    gap: 8px;
+  }
+}

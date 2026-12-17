@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Folio · Video library</title>
+  <link rel="icon" href="static/folio.svg">
+  <link rel="stylesheet" href="static/videos.css">
+  <script defer src="docs/videos/index.js"></script>
+  <script defer src="static/videos.js"></script>
+</head>
+<body>
+<header>
+  <a id="home" href="Folio.html" class="brand"><img src="static/folio.svg" alt="">Folio</a>
+  <nav aria-label="Resources">
+    <a id="demo" href="./">Live demo</a>
+    <a href="Folio.html">Project guide</a>
+    <a href="https://github.com/Abdelrahman-Nashaat/folio-library">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <div class="heading">
+    <div><small>CCE 418 &nbsp; / &nbsp; Software engineering</small><h1 id="heading">Full presentation</h1></div>
+    <a class="download" id="download" download href="docs/videos/presentation.mp4">Download MP4 ↓</a>
+  </div>
+  <div class="layout">
+    <section>
+      <video controls playsinline preload="metadata" poster="docs/videos/opening.webp" aria-label="Folio presentation"></video>
+      <div class="now"><strong id="current"></strong><span id="runtime"></span></div>
+      <details><summary>Transcript and timestamps</summary><div id="transcript"></div></details>
+    </section>
+    <aside>
+      <h2>Video library</h2>
+      <div id="list"></div>
+      <div class="resources">
+        <a href="docs/uml/Folio.pdf">UML atlas</a>
+        <a href="docs/uml/Edit.html">Edit UML</a>
+        <a href="docs/report/Folio.pdf">Report</a>
+        <a href="docs/slides/Folio.pptx">Slides</a>
+        <a href="docs/Acceptance.pdf">Test results</a>
+        <a href="https://github.com/Abdelrahman-Nashaat/folio-library/releases/latest/download/Folio-Offline.zip">Offline ZIP</a>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

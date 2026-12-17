@@ -1,0 +1,37 @@
+<div class="selection">{{icon('scan-line')}} {{t('Live checkout','تجربة الإعارة')}} <i></i> UC04 / UC05</div>
+<h1>{{b.title}}</h1>
+<em>{{b.author}}</em>
+<div class="stock" dir="{{'rtl' if ar else 'ltr'}}">
+  <strong>{{b.available}} / {{b.total}}</strong>
+  {{t('copies free','نسخ غير مستخدمة') if b.reserved else t('copies available','نسخ متاحة')}}
+</div>
+<div class="pair">
+  {% for item in demo.pair %}
+    <span class="{{'free' if not item.loan and not item.reading and not b.reserved}}">
+      <b>C{{item.id}}</b>
+      {{t('On loan','مُعار') if item.loan else t('Reading room','داخل المكتبة') if item.reading else t('Held','محجوز') if b.reserved else t('Available','متاح')}}
+    </span>
+  {% endfor %}
+</div>
+{% set loan=demo.current %}
+{% if loan %}
+  <div class="borrower" dir="auto"><bdi>M{{loan.member}} · {{loan.name}}</bdi> &nbsp; / &nbsp; {{t('Due','موعد الرد')}} <bdi dir="ltr">{{loan.due}}</bdi></div>
+  {% if loan.member==demo.reader.id %}
+    {{post('return','/demo')}}{{hidden('copy',4)}}{{hidden('record',loan.id)}}
+    <button class="read">{{icon('undo-2')}} {{t('Return C4','إرجاع C4')}}</button>
+    </form>
+  {% else %}
+    <a class="trail" href="/desk">{{t('View at circulation','عرض في الإعارة')}} {{icon('arrow-right')}}</a>
+  {% endif %}
+{% elif demo.pair[0].reading or b.reserved %}
+  <a class="trail" href="/desk">{{t('Review at circulation','مراجعة في الإعارة')}} {{icon('arrow-right')}}</a>
+{% else %}
+  {% if demo.latest %}
+    <div class="borrower" dir="auto">{{t('Returned','تاريخ الإرجاع')}} <bdi dir="ltr">{{demo.latest.returned}}</bdi> &nbsp; / &nbsp; <bdi dir="ltr">{{demo.latest.fine}} EGP</bdi></div>
+  {% else %}
+    <div class="borrower" dir="auto">{{t('Loan period','مدة الإعارة')}} · {{days}} {{t('days','يومًا')}}</div>
+  {% endif %}
+  {{post('borrow','/demo')}}{{hidden('copy',4)}}{{hidden('member',demo.reader.id)}}
+  <button class="read" dir="{{'rtl' if ar else 'ltr'}}">{{icon('book-up')}} <span>{{t('Lend C4 to','إعارة C4 إلى')}} <bdi>{{demo.reader.name}}</bdi> · <bdi>M{{demo.reader.id}}</bdi></span></button>
+  </form>
+{% endif %}

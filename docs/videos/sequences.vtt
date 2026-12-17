@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.333
+Read each sequence from top to bottom. On the manual desk, the librarian checks both the card index and the shelf.
+
+00:00:07.333 --> 00:00:14.500
+In the design, the browser sends a search query. The route ranks the catalog matches and returns their availability.
+
+00:00:14.500 --> 00:00:21.333
+A visitor requests a book for the reading room. The librarian hands over the copy and puts it back after use.
+
+00:00:21.333 --> 00:00:27.833
+The system creates a reading record for that copy. Finishing the visit releases it for the next reader.
+
+00:00:27.833 --> 00:00:33.500
+The librarian checks the register before assigning a membership number to a new applicant.
+
+00:00:33.500 --> 00:00:41.500
+The application validates the details and stores a unique email address. A membership number does not grant staff access.
+
+00:00:41.500 --> 00:00:48.333
+A member presents a card. The librarian checks the shelf and the loan ledger before handing over a copy.
+
+00:00:48.333 --> 00:00:56.000
+The service checks eligibility, availability and the waiting list. It then saves the loan and displays the due date.
+
+00:00:56.000 --> 00:01:06.333
+Here is an alternative path. The selected member has been suspended. The service refuses checkout. The test compares all seven tables to confirm that nothing changed.
+
+00:01:06.333 --> 00:01:12.500
+The librarian finds the open entry, checks the original deadline and records the return.
+
+00:01:12.500 --> 00:01:19.000
+The service uses the saved deadline to calculate a late fee. It closes that loan only once.
+
+00:01:19.000 --> 00:01:23.833
+When no copy is free, a paper waiting list records who asked first.
+
+00:01:23.833 --> 00:01:30.000
+The application rejects duplicate requests and preserves the order of members waiting for the title.
+
+00:01:30.000 --> 00:01:39.000
+A member already holding this title cannot join the queue. After a return, the first member gets priority, and the remaining requests keep their order.
+
+00:01:39.000 --> 00:01:45.000
+When stock arrives, staff check the index and record the accession number of each physical item.
+
+00:01:45.000 --> 00:01:51.667
+The application creates a title and its first copy. Staff can add further copies to the same title.
+
+00:01:51.667 --> 00:01:57.667
+A supervisor requests a count. The librarian compares the ledger with the books on the shelf.
+
+00:01:57.667 --> 00:02:05.167
+The route reads the circulation records and renders the totals. The export request delivers a spreadsheet-ready history.
+
+00:02:05.167 --> 00:02:13.667
+A visitor trying to export the loan history gets a forbidden response. Hiding the export button alone would leave the underlying route unprotected.

@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.333
+A visitor can use copy C two in the reading room without joining. Staff finish the visit before the copy can go home.
+
+00:00:07.333 --> 00:00:14.500
+Dune has no free copy. Enter M one and reserve the title. This puts Maya first in the waiting list.
+
+00:00:14.500 --> 00:00:23.667
+Filter the desk by overdue loans. Copy C three is five days late. At two Egyptian pounds per day, the estimated fee is ten pounds.
+
+00:00:23.667 --> 00:00:31.333
+Return C three. The queue now offers pickup for Maya. A different member cannot take the copy while she has priority.
+
+00:00:31.333 --> 00:00:38.000
+Selecting prepare pickup fills in the member and copy. The librarian still has to confirm checkout.
+
+00:00:38.000 --> 00:00:47.333
+After confirmation, Maya has the open loan for Dune. Her reservation leaves the queue. The previous borrower’s late fee remains on the original loan.
+
+00:00:47.333 --> 00:00:56.000
+The reports page separates shelf stock, loans, reserved copies and reading room visits. Each point on the chart covers seven days.
+
+00:00:56.000 --> 00:01:04.333
+Filter returned loans by Dune to see the assessed fee. The CSV export includes the full history, even with a filter selected.
+
+00:01:04.333 --> 00:01:13.833
+Compare the copy and member numbers across the two Dune loans. The previous row carries the return date and fee. The new row has an empty return date.
+
+00:01:13.833 --> 00:01:24.500
+Administration records staff actions. Download a signed snapshot before a change. Restoring it replaces the records, so use a disposable library to practice.

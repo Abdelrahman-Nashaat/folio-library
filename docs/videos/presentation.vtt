@@ -1,0 +1,367 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.167
+Welcome to Folio, our library management system for Software Engineering at Tanta University. We’ll follow a book from a reader’s search to its return.
+
+00:00:09.167 --> 00:00:18.667
+Suppose two readers ask for Clean Code. The catalog lists two copies. One is already on loan. Can the other reader take the remaining copy home?
+
+00:00:18.667 --> 00:00:27.500
+A visitor may already be reading it inside the library. A member may also be waiting for pickup. Counting titles alone gives the wrong answer.
+
+00:00:27.500 --> 00:00:38.500
+Our solution tracks each physical copy. Visitors can discover books, members can borrow, librarians manage the desk, and administrators can audit and recover records.
+
+00:00:38.500 --> 00:00:47.333
+We’ll start with the requirements and costs, demonstrate the working system, explain its diagrams and code, and test what happens when a rule changes.
+
+00:00:47.333 --> 00:00:55.833
+Open the project guide. Each phase links to the report and the relevant diagram. The first model reconstructs the manual desk.
+
+00:00:55.833 --> 00:01:04.500
+The manual workflow is a scenario to validate with staff. A catalog entry alone cannot tell a reader who currently has the last copy.
+
+00:01:04.500 --> 00:01:13.833
+To validate the assumptions, we would watch a checkout, compare the shelf with the paper register and ask staff how they handle a late return or a missing card.
+
+00:01:13.833 --> 00:01:22.000
+A visitor wants to search and read inside the library. A member also wants to take a book home. Those goals lead to different permissions.
+
+00:01:22.000 --> 00:01:33.833
+We grouped the wishes into eight user stories. Search, on-site reading, registration and borrowing form the core. Returns, reservations, inventory and reporting complete the cycle.
+
+00:01:33.833 --> 00:01:41.833
+Each functional requirement has an acceptance criterion. A copy being read on site must remain unavailable for a home loan.
+
+00:01:41.833 --> 00:01:52.333
+Quality requirements apply across workflows. They cover offline persistence, role restrictions, simultaneous requests, bilingual search and backup recovery.
+
+00:01:52.333 --> 00:02:00.333
+Follow the fourth user story to requirement four, the borrowing use case, and test four. It belongs to the second iteration.
+
+00:02:00.333 --> 00:02:10.833
+After planning, the first iteration supplies catalog and member records. The second adds reading, checkout and return. The third handles reservations and reporting.
+
+00:02:10.833 --> 00:02:18.333
+The original design assumes one library desk on an existing laptop. Training and data entry still cost staff time.
+
+00:02:18.333 --> 00:02:30.166
+Paper requires manual reconciliation. A spreadsheet still relies on staff to protect the rules. An existing package needs a fit assessment. We chose a local prototype for one desk.
+
+00:02:30.166 --> 00:02:40.833
+Our illustrative plan allows twenty-four hours for analysis and models, forty for development and sixteen for verification. At twenty hours a week that takes four weeks.
+
+00:02:40.833 --> 00:02:52.333
+Development, training and migration cost nine thousand five hundred Egyptian pounds up front. Annual running costs add two thousand one hundred. Over five years the total is twenty thousand.
+
+00:02:52.333 --> 00:03:02.833
+Twenty transactions a day over two hundred and forty days, saving a minute and a half each, frees a hundred and twenty hours a year. We value that time at nine thousand pounds.
+
+00:03:02.833 --> 00:03:13.166
+The five-year estimate values time saved at twenty transactions a day. Saving ninety seconds per transaction gives a net value of twenty-five thousand Egyptian pounds.
+
+00:03:13.166 --> 00:03:25.333
+Five years of benefits are worth forty-five thousand pounds. Dividing by the cost gives a benefit to cost ratio of two point two five. Simple payback takes about sixteen and a half months.
+
+00:03:25.333 --> 00:03:35.166
+Reduce the saving to thirty seconds. The estimate turns into a five-thousand-pound loss. A real pilot should measure how much time the desk actually saves.
+
+00:03:35.166 --> 00:03:45.500
+These figures estimate reusable staff time. We recommend a timed pilot, with paper forms available during the switch and a check that every fallback entry is reconciled.
+
+00:03:45.500 --> 00:03:54.000
+Open Folio to explore six illustrated books. Switch landscapes with the arrow keys, or drag the jacket to turn the book around.
+
+00:03:54.000 --> 00:04:05.167
+Here’s the working application. The illustrated worlds introduce six featured titles. The complete sample catalog contains twenty-four titles, with separate records for their copies.
+
+00:04:05.167 --> 00:04:12.500
+In the gallery, drag the row or move the slider. Select the center cover to see whether a copy is available.
+
+00:04:12.500 --> 00:04:20.333
+Search for coding. The search engine groups related words like coding and programming, then ranks the results by similarity.
+
+00:04:20.333 --> 00:04:30.333
+Filter by category and availability to remove titles without a free copy. An empty result lets the visitor change the query without affecting any library record.
+
+00:04:30.333 --> 00:04:37.333
+Open Clean Code. One of the two copies is free. The other books below it share topics with this title.
+
+00:04:37.333 --> 00:04:44.000
+Use the bookmark to build a personal shelf. Saving a book here does not reserve it or change the inventory.
+
+00:04:44.000 --> 00:04:51.333
+The language button changes the layout to right to left. You can also switch the color theme without losing the books on your shelf.
+
+00:04:51.333 --> 00:05:00.333
+Choose librarian or administrator and enter the demo PIN on the role card. Only the administrator can inspect the audit log or restore a backup.
+
+00:05:00.333 --> 00:05:07.500
+Register a visitor with a name and a unique email address. Use fictional details for this demonstration.
+
+00:05:07.500 --> 00:05:16.333
+Layla now appears as member seven. Another reader can share her name, but reusing her email would create a duplicate, so the system rejects it.
+
+00:05:16.333 --> 00:05:25.333
+Staff can update the card or suspend the account. A suspended member cannot borrow. Any waiting list entries must be cancelled before suspension.
+
+00:05:25.333 --> 00:05:34.333
+Open Noor Ali's card. Her member number is M six. The QR code identifies her at the desk and the card shows her borrowing limit.
+
+00:05:34.333 --> 00:05:45.333
+Now a new title arrives. The librarian enters the title, author, category and keywords. Saving the form creates the catalog record and the first physical copy.
+
+00:05:45.333 --> 00:05:54.166
+A second copy gets its own number under the same title. Only free copies can be retired, and an active title must keep at least one copy.
+
+00:05:54.166 --> 00:06:02.666
+Open Clean Code. Copy C four is available while C five is on loan. Each physical copy has a separate identifier.
+
+00:06:02.666 --> 00:06:10.833
+Print the labels or download an individual code. The circulation desk can also read a QR image when no camera is connected.
+
+00:06:10.833 --> 00:06:19.500
+Enter M six and C four. Check the member, cover and due date before confirming. New loans normally last fourteen days.
+
+00:06:19.500 --> 00:06:30.166
+Before saving, Folio checks that the account is active, the borrower has fewer than three open loans and they do not already hold this title. It also checks the copy and the queue.
+
+00:06:30.166 --> 00:06:36.500
+The last available copy is now on loan. A second attempt to borrow the same copy will fail.
+
+00:06:36.500 --> 00:06:43.833
+Return C four. There is one free copy again, and Noor's borrowing history still includes the completed loan.
+
+00:06:43.833 --> 00:06:51.833
+Open the member card again. Folio uses the words in previously borrowed books to suggest related titles such as Refactoring.
+
+00:06:51.833 --> 00:06:59.166
+A visitor can use copy C two in the reading room without joining. Staff finish the visit before the copy can go home.
+
+00:06:59.166 --> 00:07:06.333
+Dune has no free copy. Enter M one and reserve the title. This puts Maya first in the waiting list.
+
+00:07:06.333 --> 00:07:15.500
+Filter the desk by overdue loans. Copy C three is five days late. At two Egyptian pounds per day, the estimated fee is ten pounds.
+
+00:07:15.500 --> 00:07:23.166
+Return C three. The queue now offers pickup for Maya. A different member cannot take the copy while she has priority.
+
+00:07:23.166 --> 00:07:29.833
+Selecting prepare pickup fills in the member and copy. The librarian still has to confirm checkout.
+
+00:07:29.833 --> 00:07:39.166
+After confirmation, Maya has the open loan for Dune. Her reservation leaves the queue. The previous borrower’s late fee remains on the original loan.
+
+00:07:39.166 --> 00:07:47.833
+The reports page separates shelf stock, loans, reserved copies and reading room visits. Each point on the chart covers seven days.
+
+00:07:47.833 --> 00:07:56.166
+Filter returned loans by Dune to see the assessed fee. The CSV export includes the full history, even with a filter selected.
+
+00:07:56.166 --> 00:08:05.666
+Compare the copy and member numbers across the two Dune loans. The previous row carries the return date and fee. The new row has an empty return date.
+
+00:08:05.666 --> 00:08:16.333
+Administration records staff actions. Download a signed snapshot before a change. Restoring it replaces the records, so use a disposable library to practice.
+
+00:08:16.333 --> 00:08:24.833
+Start with the current workflow. Follow the arrows from a reader's request through the index and the shelf check. The diamonds represent decisions.
+
+00:08:24.833 --> 00:08:35.833
+The filled circle marks the beginning. A rounded box represents work. At each diamond, follow the branch whose condition is true. The ring around the final dot marks completion.
+
+00:08:35.833 --> 00:08:44.000
+The proposed workflow checks copy availability and membership before handing out a book. A visitor can still read inside the library.
+
+00:08:44.000 --> 00:08:52.666
+The hierarchy divides the system into smaller services. These groups help the team estimate effort and decide which records to build first.
+
+00:08:52.666 --> 00:09:01.166
+In iteration one, visitors search and staff create member and inventory records. Each oval represents a goal an actor can achieve.
+
+00:09:01.166 --> 00:09:12.833
+The box defines the software boundary. The actors outside it represent roles. A line to a use case means that role participates in that goal. It does not specify execution order.
+
+00:09:12.833 --> 00:09:20.833
+Iteration two connects the librarian to reading sessions, loans and returns. Look at which operations require a member.
+
+00:09:20.833 --> 00:09:29.166
+Iteration three introduces reservations and reports. The administrator also has access to the audit log and recovery tools.
+
+00:09:29.166 --> 00:09:38.333
+Follow a browser request through Flask to the library service. The service enforces the borrowing rules and uses SQLite to store the results.
+
+00:09:38.333 --> 00:09:45.833
+A title can have many copies. A copy can have many loans over time, but only one open loan at a time.
+
+00:09:45.833 --> 00:09:56.500
+The numbers beside each relationship describe how many records can be connected. A reservation belongs to a title so any suitable returned copy can serve the first member.
+
+00:09:56.500 --> 00:10:04.833
+The foreign keys connect records. A loan points to a physical copy and a member. A reservation points to a title instead.
+
+00:10:04.833 --> 00:10:16.166
+For each use case, the actor-system model pairs a user action with the visible response. The object interaction model explains which internal participants exchange messages to produce it.
+
+00:10:16.166 --> 00:10:28.500
+In each pair, the first diagram analyzes the manual process. The second describes the software design. Vertical lines represent participants over time. Read horizontal arrows in order.
+
+00:10:28.500 --> 00:10:35.833
+Read each sequence from top to bottom. On the manual desk, the librarian checks both the card index and the shelf.
+
+00:10:35.833 --> 00:10:43.000
+In the design, the browser sends a search query. The route ranks the catalog matches and returns their availability.
+
+00:10:43.000 --> 00:10:49.833
+A visitor requests a book for the reading room. The librarian hands over the copy and puts it back after use.
+
+00:10:49.833 --> 00:10:56.333
+The system creates a reading record for that copy. Finishing the visit releases it for the next reader.
+
+00:10:56.333 --> 00:11:02.000
+The librarian checks the register before assigning a membership number to a new applicant.
+
+00:11:02.000 --> 00:11:10.000
+The application validates the details and stores a unique email address. A membership number does not grant staff access.
+
+00:11:10.000 --> 00:11:16.833
+A member presents a card. The librarian checks the shelf and the loan ledger before handing over a copy.
+
+00:11:16.833 --> 00:11:24.500
+The service checks eligibility, availability and the waiting list. It then saves the loan and displays the due date.
+
+00:11:24.500 --> 00:11:34.833
+Here is an alternative path. The selected member has been suspended. The service refuses checkout. The test compares all seven tables to confirm that nothing changed.
+
+00:11:34.833 --> 00:11:41.000
+The librarian finds the open entry, checks the original deadline and records the return.
+
+00:11:41.000 --> 00:11:47.500
+The service uses the saved deadline to calculate a late fee. It closes that loan only once.
+
+00:11:47.500 --> 00:11:52.333
+When no copy is free, a paper waiting list records who asked first.
+
+00:11:52.333 --> 00:11:58.500
+The application rejects duplicate requests and preserves the order of members waiting for the title.
+
+00:11:58.500 --> 00:12:07.500
+A member already holding this title cannot join the queue. After a return, the first member gets priority, and the remaining requests keep their order.
+
+00:12:07.500 --> 00:12:13.500
+When stock arrives, staff check the index and record the accession number of each physical item.
+
+00:12:13.500 --> 00:12:20.167
+The application creates a title and its first copy. Staff can add further copies to the same title.
+
+00:12:20.167 --> 00:12:26.167
+A supervisor requests a count. The librarian compares the ledger with the books on the shelf.
+
+00:12:26.167 --> 00:12:33.667
+The route reads the circulation records and renders the totals. The export request delivers a spreadsheet-ready history.
+
+00:12:33.667 --> 00:12:42.167
+A visitor trying to export the loan history gets a forbidden response. Hiding the export button alone would leave the underlying route unprotected.
+
+00:12:42.167 --> 00:12:49.167
+Open the first activity diagram and choose Edit. Work on a copy so that the original atlas stays intact.
+
+00:12:49.167 --> 00:12:55.667
+Select Insert action. The plus signs show where the editor can split a connector into two arrows.
+
+00:12:55.667 --> 00:13:01.334
+Choose a connector and type Check shelf. Apply the change to give the new action its name.
+
+00:13:01.334 --> 00:13:06.500
+Trace the two arrows through the new action. The surrounding sequence stays connected.
+
+00:13:06.500 --> 00:13:13.334
+Undo the label and the insertion to restore the earlier diagram. Redo both steps to bring the change back.
+
+00:13:13.334 --> 00:13:19.834
+Save the draw dot I O file. It contains all twenty-five models, including the changed activity.
+
+00:13:19.834 --> 00:13:27.333
+Open the saved file and find Check shelf again. This verifies the edit survived a complete save and reload.
+
+00:13:27.333 --> 00:13:37.500
+In the public repository, start with the README. The Flask routes are in app dot py, the lending rules in library dot py, and search in catalog dot py.
+
+00:13:37.500 --> 00:13:48.166
+The browser displays a form. Flask verifies the staff role. The service makes the lending decision, and SQLite stores the result. Each layer has a distinct job.
+
+00:13:48.166 --> 00:13:58.500
+The member number can come from a keyboard, a camera or a QR image. All three paths use the same checkout rules, so changing the scanner leaves lending logic untouched.
+
+00:13:58.500 --> 00:14:09.166
+The copy identifier links a loan to a specific item. The member identifier links it to a borrower. A return fills in the return date and preserves the original record.
+
+00:14:09.166 --> 00:14:18.166
+This unique index covers rows with an empty return date. It blocks a second open loan for a copy while allowing any number of completed loans.
+
+00:14:18.166 --> 00:14:28.500
+Flask starts a write transaction before the checks. On success, the loan, queue update and audit entry commit together. A rejected operation rolls back.
+
+00:14:28.500 --> 00:14:38.166
+The public catalog returns JSON. Loan records and QR images require staff access. Only the administrator can download a signed snapshot.
+
+00:14:38.166 --> 00:14:49.333
+We build a word profile from titles, authors, categories and keywords. Term frequency measures repetition. Inverse document frequency gives more weight to rarer terms.
+
+00:14:49.333 --> 00:15:00.000
+Cosine similarity compares the direction of two profiles. A shared, distinctive programming term helps Refactoring rank above a novel after Noor borrows Clean Code.
+
+00:15:00.000 --> 00:15:08.500
+In rehearsal mode, we open the engineering lab. Each check uses a temporary database, so the library at the desk stays unchanged.
+
+00:15:08.500 --> 00:15:16.333
+Select test four and run it. Compare the expected due date with the actual result, then inspect the rejected duplicate loan.
+
+00:15:16.333 --> 00:15:25.667
+Run the eight functional and five quality checks. The saved verification record includes sixty-two observations across these thirteen scenarios.
+
+00:15:25.667 --> 00:15:35.500
+The first quality check closes and reopens a temporary database. It finds the same borrower and return date, and the database integrity check succeeds.
+
+00:15:35.500 --> 00:15:46.000
+The second check verifies that guests cannot check out books. A librarian can open the desk, while audit access and restoration remain restricted to administrators.
+
+00:15:46.000 --> 00:15:55.833
+Open test five. An old return form arrives after another member has borrowed the copy. The system must reject the old form without changing any table.
+
+00:15:55.833 --> 00:16:03.333
+The concurrency check sends reading and borrowing requests for the same copy. Only one of the two clients can succeed.
+
+00:16:03.333 --> 00:16:13.500
+The fourth check compares the results for coding and programming after a language switch. The direction changes to right to left and the same five title identifiers remain.
+
+00:16:13.500 --> 00:16:23.833
+The fifth check saves six members and eight loans. After adding a member and a loan, it restores the backup and compares every original field. The records match.
+
+00:16:23.833 --> 00:16:31.333
+Change the loan period to twenty-one days. The first loan keeps its original deadline. The second gets the later date.
+
+00:16:31.333 --> 00:16:39.333
+Both books come back on December eighteenth. The first loan costs six pounds in late fees. The second is on time.
+
+00:16:39.333 --> 00:16:50.333
+To adopt this policy, the team would update requirement four, revise the checkout test and review the sequence diagrams. We would run regression checks before merging the change.
+
+00:16:50.333 --> 00:16:59.500
+Save the observations as JSON or print the five-page record. The last two pages document the alternative interactions and their recovery steps.
+
+00:16:59.500 --> 00:17:09.000
+We began with two requests for the same book. Our demonstration showed how the copy record, the waiting list and the transaction checks decide who can use it.
+
+00:17:09.000 --> 00:17:19.333
+The online version gives each browser a temporary demo. Use fictional records and reset it from the demo menu. Changes in one browser stay separate from other visitors.
+
+00:17:19.333 --> 00:17:30.333
+For the original one-desk system, extract the offline package on Windows with Python installed. Start saves the library locally. Rehearse creates a fresh practice library.
+
+00:17:30.333 --> 00:17:41.500
+The demonstration uses public staff PINs and sample data. A real deployment needs individual staff accounts, a privacy review, tested backups and measurements from the actual desk.
+
+00:17:41.500 --> 00:17:55.000
+Folio connects eight user goals to working features, their UML models and repeatable checks. The report, diagrams, test evidence and complete source code are linked alongside this presentation. Thank you.

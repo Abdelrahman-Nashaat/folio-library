@@ -1,0 +1,476 @@
+{% set ar=session.get('lang') %}
+{% macro t(en,arabic) %}
+  {{- arabic if ar else en -}}
+{% endmacro %}
+{% macro icon(name) %}
+  <i data-lucide="{{name}}"></i>
+{% endmacro %}
+{% macro post(action,back=request.full_path) %}
+  <form method="post" action="/action/{{action}}" enctype="multipart/form-data"><input type="hidden" name="back" value="{{back}}">
+{% endmacro %}
+{% macro hidden(k,v) %}
+  <input type="hidden" name="{{k}}" value="{{v}}">
+{% endmacro %}
+{% macro field(name,label,value='',type='text') %}
+  <label>{{label}}<input name="{{name}}" type="{{type}}" value="{{value}}" required maxlength="150"></label>
+{% endmacro %}
+{% macro popup(id,label,symbol='',cls='') %}
+  <button class="{{cls}}" type="button" onclick="document.getElementById('{{id}}').showModal()">
+  {% if symbol %}
+    {{icon(symbol)}}
+  {% endif %}
+  {{label}}</button>
+{% endmacro %}
+{% macro modal(id,title) %}
+  <dialog id="{{id}}">
+  <button class="close plain" aria-label="Close" onclick="this.parentNode.close()">{{icon('x')}}</button>
+  <h2>{{title}}</h2>
+{% endmacro %}
+{% macro save(label='') %}
+  <button class="primary">{{label or t('Save','حفظ')}}</button>
+  </form>
+{% endmacro %}
+{% macro quick(a,k,v,label,confirm=false,record=none) %}
+  {{post(a)}}{{hidden(k,v)}}
+  {% if record %}{{hidden('record',record)}}{% endif %}
+  <button
+  {% if confirm %}
+    onclick="return confirm('{{t('Confirm change?','تأكيد التغيير؟')}}')"
+  {% endif %}
+  >{{label}}</button>
+  </form>
+{% endmacro %}
+{% macro who(value='') %}
+  <label>{{t('Member','العضو')}}<input list="people" name="member" value="{{value}}" placeholder="M1" required></label>
+{% endmacro %}
+{% macro bookfields(b) %}
+  {{field('title',t('Title','العنوان'),b.title|default(''))}}
+  {{field('author',t('Author','المؤلف'),b.author|default(''))}}
+  {{field('category',t('Category','التصنيف'),b.category|default(''))}}<label>{{t('Keywords','كلمات البحث')}}<input name="tags" value="{{b.tags|default('')}}"></label>
+{% endmacro %}
+{% set names={'catalog':t('Catalog','الفهرس'),'desk':t('Circulation','الإعارة'),'members':t('Members','الأعضاء'),'reports':t('Reports','التقارير'),'admin':t('Administration','الإدارة')} %}
+{% set staff=role!='guest' %}
+{% macro cover(b) %}
+  {% if b.art is not none %}
+    <span aria-hidden="true" class="cover sheet{{b.art//6+1}} col{{b.art%3}} line{{(b.art%6)//3}}"></span>
+  {% else %}
+    <span aria-hidden="true" class="cover custom hue{{b.id%3}}"><i>F</i><b>{{b.title}}</b><em>{{b.author}}</em></span>
+  {% endif %}
+{% endmacro %}
+{% macro mark(b) %}
+<button type="button" class="mark" data-save="{{b.id}}" aria-label="{{t('Save to my shelf','حفظ على رفّي')}}" aria-pressed="{{'true' if b.id in saved else 'false'}}">{{icon('bookmark')}}</button>
+{% endmacro %}
+<!doctype html>
+<html lang="{{'ar' if ar else 'en'}}" dir="{{'rtl' if ar else 'ltr'}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio · {{t('Live checkout','تجربة الإعارة') if demo else t('Worlds','عوالم') if worlds else names[page]}}</title>
+<link rel="icon" href="/static/folio.svg">
+<link rel="stylesheet" href="/static/style.css">
+{% if page=='catalog' %}
+<link rel="stylesheet" href="/static/gallery.css">
+<link rel="stylesheet" href="/static/discovery.css">
+<script defer src="/static/gallery.js"></script>
+<script defer src="/static/discovery.js"></script>
+{% elif staff %}
+<link rel="stylesheet" href="/static/desk.css">
+<script defer src="/static/desk.js"></script>
+{% endif %}
+{% if worlds %}
+<link rel="stylesheet" href="/static/worlds.css">
+<link rel="preload" as="image" href="/static/art/{{worlds[0].scene}}.webp">
+<script type="module" src="/static/worlds.js"></script>
+{% endif %}
+<script defer src="/static/lucide.min.js"></script>
+<script defer src="/static/ui.js"></script>
+<script defer src="/static/collection.js"></script>
+</head>
+<body class="{{'light' if session.dark else 'dark'}}" data-page="{{'worlds' if worlds else page}}" data-personal="{{1 if personal else 0}}">
+<header class="{{'staff' if staff}}">
+<a href="/" class="brand"><img src="/static/folio.svg" alt="">Folio</a>
+<nav>
+{% if not staff or page=='catalog' %}
+<a href="/worlds" class="{{'current' if worlds}}">{{icon('orbit')}}{{t('Worlds','عوالم')}}</a>
+{% endif %}
+{% for p,i in pages.items() if p=='catalog' or staff and (p!='admin' or role=='admin') %}
+  <a href="/{{p}}" class="{{'current' if p==page and not personal and not worlds}}">{{icon(i)}}{{names[p]}}</a>
+{% endfor %}
+{% if not staff %}
+  {% if books %}<button type="button" class="plain" data-exhibit>{{icon('gallery-horizontal-end')}}{{t('Gallery','المعرض')}}</button>{% endif %}
+  <a class="{{'current' if personal}}" href="/?shelf=1">{{icon('bookmark')}}{{t('My shelf','رفّي')}}</a>
+  {% if not worlds %}<button class="plain" id="surprise">{{icon('shuffle')}}{{t('Surprise me','اختيار عشوائي')}}</button>{% endif %}
+{% endif %}
+</nav>
+<div class="actions tools">
+{% if staff %}<a class="plain {{'current' if personal}}" href="/?shelf=1" aria-label="{{t('My shelf','رفّي')}}">{{icon('bookmark')}}</a>{% endif %}
+{{post('dark')}}
+<button class="plain" aria-label="Theme">{{icon('moon' if session.dark else 'sun')}}</button>
+</form>
+{{post('lang')}}
+<button class="plain language">{{icon('globe')}}<span>{{t('عربي','EN')}}</span></button>
+</form>
+{% if staff %}
+  {{post('logout')}}
+  <button title="{{role}}">{{icon('log-out')}}{{t('Sign out','خروج')}}</button>
+  </form>
+{% else %}
+  {{popup('login',t('Staff sign in','دخول الموظفين'),'user-round','primary')}}
+{% endif %}
+</div>
+</header>
+<main>
+{% if rehearsal %}
+  <details class="practice">
+    <summary>{{icon('graduation-cap')}}{{t('Demo & videos','التجربة والفيديوهات') if web_demo else t('Rehearsal','تدريب')}} {{icon('chevron-down')}}</summary>
+    <p><a href="/videos.html">{{t('Watch walkthroughs','شاهد الشروحات')}}</a>{% if web_demo %} · <a href="/Folio.html">{{t('Project guide','دليل المشروع')}}</a> · <a href="https://github.com/Abdelrahman-Nashaat/folio-library">GitHub</a>{% endif %}</p>
+    {% if web_demo %}
+    <p>{{t('Temporary browser demo. Use fictional data only.','تجربة مؤقتة في متصفحك. استخدم بيانات وهمية فقط.')}}</p>
+    <form method="post" action="/reset"><button>{{t('Reset demo','إعادة ضبط التجربة')}}</button></form>
+    {% else %}
+    <p>{{t('Restart Rehearse.cmd for fresh data. Your saved library stays separate.','أعد فتح Rehearse.cmd لبدء تدريب جديد. بيانات المكتبة المحفوظة منفصلة.')}}</p>
+    {% endif %}
+    {% if staff %}
+    <p><a href="/lab">{{t('Engineering lab','مختبر الهندسة')}}</a> · {{t('Run acceptance checks, edit diagrams and compare loan policies.','اختبر المتطلبات وعدّل المخططات وقارن سياسات الإعارة.')}}</p>
+    <p><a href="/demo">{{t('Live checkout','تجربة الإعارة')}}</a> · {{t('Follow C4 from shelf to loan and back.','تابع النسخة C4 من الرف إلى الإعارة والعودة.')}}</p>
+    <ol>
+      <li><a href="/desk?member=M6&copy=C4">{{t('Check out Clean Code to M6','أعِر Clean Code للعضو M6')}}</a> · {{t('Return C4, then check the recommendations on Noor’s card.','أرجع C4 وراجع الترشيحات في بطاقة نور.')}}</li>
+      <li><a href="/?q=Dune">{{t('Open Dune','افتح Dune')}}</a> · {{t('Reserve it for M1. Return overdue C3 and use the pickup button.','احجزه للعضو M1 ثم أرجع C3 المتأخرة واستخدم زر التسليم.')}}</li>
+      <li><a href="/reports">{{t('Review the loan history','راجع سجل الإعارات')}}</a> · {{t('Filter by member or title, then export the full CSV.','ابحث بالعضو أو العنوان ثم صدّر السجل الكامل.')}}</li>
+    </ol>
+    {% else %}
+    <p>{{t('Select Staff sign in and use administrator PIN 4180.','اختر دخول الموظفين واستخدم رمز المسؤول 4180.')}}</p>
+    {% endif %}
+  </details>
+{% endif %}
+{% set notices=get_flashed_messages() %}
+{% for message,details in notices %}
+  {% if (not demo or message!='Saved') and (staff or message!='Wrong PIN') %}
+  <div class="toast" role="status" onclick="this.remove()">{{errors.get(message,message) if ar else message}} {{details}} ×
+  </div>
+  {% endif %}
+{% endfor %}
+{% if not staff %}
+  {% include 'signin.html' %}
+{% else %}
+  <datalist id="people">
+  {% for m in members if m.active %}
+    <option value="M{{m.id}}">{{m.name}}</option>
+  {% endfor %}
+  </datalist>
+  <datalist id="items">
+  {% for c in copies %}
+    <option value="C{{c.id}}" {% if page=='desk' %}data-book="{{c.book}}" data-queue="{{waiting.get(c.book,'')}}" data-state="{{t('On loan','معارة') if c.loan else t('Reading room','قاعة القراءة') if c.reading else ''}}"{% endif %}>{{c.title}}</option>
+  {% endfor %}
+  </datalist>
+{% endif %}
+{% if page=='catalog' %}
+  {% if worlds %}{% include "worlds.html" %}{% endif %}
+  <section class="hero {{'compact' if personal or request.args.q or request.args.category or request.args.available}}" {{'hidden' if worlds}}>
+    <div class="landscapes" aria-hidden="true">
+      {% for scene in (['gallery'] if personal else ['valley','observatory','airship']) %}
+        <img class="{{'shown' if loop.first}}" src="/static/art/{{scene}}.webp" alt="" fetchpriority="{{'high' if loop.first else 'low'}}">
+      {% endfor %}
+    </div>
+    {% if personal %}<div class="saved-stack" dir="ltr"></div>{% endif %}
+    <div class="chapter">
+      <div class="eyebrow"><span></span>{{t('Tanta University Library','مكتبة جامعة طنطا')}}</div>
+      {% if personal %}<h1>{{t('My shelf','رفّي')}}</h1>
+      {% else %}<h1>{{t('Find your next','اكتشف')}} <em>{{t('chapter.','فصلك القادم')}}</em></h1>{% endif %}
+      <form class="search" action="/catalog">{{icon('search')}}
+        {% if personal %}{{hidden('shelf',1)}}{% endif %}
+        {% if request.args.category %}{{hidden('category',request.args.category)}}{% endif %}
+        {% if request.args.available %}{{hidden('available',1)}}{% endif %}
+        <input name="q" type="search" role="combobox" autocomplete="off" aria-autocomplete="list" aria-controls="matches" aria-expanded="false" aria-label="{{t('Search catalog','بحث')}}" value="{{request.args.q}}" placeholder="{{t('Search by title, author or topic…','ابحث بالعنوان أو المؤلف أو الموضوع…')}}">
+        <button aria-label="{{t('Search','بحث')}}">{{icon('arrow-right')}}</button>
+      </form>
+    </div>
+    {% if not personal %}<div class="scenes" dir="ltr">
+      <button aria-label="{{t('Previous scene','المشهد السابق')}}" data-step="-1">{{icon('chevron-left')}}</button>
+      <div aria-hidden="true"><i class="chosen"></i><i></i><i></i></div>
+      <button aria-label="{{t('Next scene','المشهد التالي')}}" data-step="1">{{icon('chevron-right')}}</button>
+    </div>{% endif %}
+  </section>
+  <div id="matches" role="listbox" aria-label="{{t('Matching titles','الكتب المطابقة')}}" hidden></div>
+  <div class="bar collection" id="collection">
+    <h2>{{t('Search results','نتائج البحث') if request.args.q else t('Saved books','الكتب المحفوظة') if personal else t('The collection','المجموعة')}} <sup id="result-count">{{books|length}}</sup></h2>
+    <div class="actions">
+      {% if request.args.q or request.args.category or request.args.available %}
+        <a class="btn" href="{{'/?shelf=1' if personal else '/catalog'}}">{{icon('x')}}{{t('Clear','مسح')}}</a>
+      {% endif %}
+      <form class="actions" action="/catalog">
+      {{hidden('q',request.args.get('q',''))}}
+      {% if personal %}{{hidden('shelf',1)}}{% endif %}
+      <label class="category">{{icon('sliders-horizontal')}}<select aria-label="Category" name="category" onchange="this.form.submit()"><option value="">{{t('All categories','كل التصنيفات')}}</option>
+      {% for category in categories %}
+        <option {{'selected' if category==request.args.category}}>{{category}}</option>
+      {% endfor %}
+      </select>{{icon('chevron-down')}}</label>
+      <label class="check"><input type="checkbox" name="available" onchange="this.form.submit()" {{'checked' if request.args.available}}>{{t('Available','متاح')}}</label>
+      </form>
+      {% if staff %}
+        <a class="btn" href="/labels">{{icon('qr-code')}}{{t('Copy labels','ملصقات النسخ')}}</a>
+        {{popup('new',t('Add book','كتاب جديد'),'plus','primary')}}
+      {% endif %}
+      <div class="switch">
+        <button data-layout="grid" aria-label="{{t('Grid view','عرض الشبكة')}}" aria-pressed="true">{{icon('layout-grid')}}</button>
+        <button data-layout="list" aria-label="{{t('List view','عرض القائمة')}}" aria-pressed="false">{{icon('list')}}</button>
+        {% if books %}<button data-exhibit aria-label="{{t('Open gallery','افتح المعرض')}}" title="{{t('Gallery','المعرض')}}">{{icon('gallery-horizontal-end')}}</button>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% if staff %}
+    {{modal('new',t('New book','كتاب جديد'))}}
+    {{post('new','/')}}{{bookfields({})}}
+    {{save()}}
+    </dialog>
+  {% endif %}
+  <section class="shelf">
+  {% for b in books %}
+    <article class="volume" data-category="{{b.category}}">
+      <button class="tile" onclick="document.querySelector('#b{{b.id}}').showModal()">
+        {{cover(b)}}
+        <span class="byline"><strong dir="auto">{{b.title}}</strong><span dir="auto">{{b.author}}</span></span>
+        <span class="badge {{'out' if not b.available or b.reserved}}">
+        {% if b.reserved and b.available %}{{t('Held for pickup','محجوز للاستلام')}}
+        {% else %}{{t('Available','متاح') if b.available else t('In use','غير متاح')}}{% endif %}</span>
+      </button>
+      {{mark(b)}}
+    </article>
+    {% set scene=scenes.get(b.art,{'Computing':'code','Fiction':'airship','Science':'observatory','Psychology':'gold','Literature':'shire','Design':'moon'}.get(b.category,'valley')) %}
+    <dialog id="b{{b.id}}" data-book="{{b.id}}" class="book-info" aria-labelledby="title-{{b.id}}" style="--panorama:url(/static/art/{{scene}}.webp)">
+    <button class="close plain" aria-label="{{t('Close','إغلاق')}}" onclick="this.parentNode.close()">{{icon('x')}}</button>
+    <div class="book-intro">
+      {{cover(b)}}
+      <div>
+        <small>{{b.category}} · B{{b.id}}</small>
+        <h2 dir="auto" id="title-{{b.id}}">{{b.title}}</h2>
+        <p>{{b.author}}</p>
+        <div class="actions">{{mark(b)}}<b class="stock-label {{'busy' if b.reserved or not b.available}}">{{t('Held for pickup','محجوز للاستلام') if b.reserved and b.available else t('Available','متاح') if b.available else t('In use','قيد الاستخدام')}} · <bdi>{{b.available}}/{{b.total}}</bdi></b></div>
+      </div>
+    </div>
+    <div class="book-body">
+    {% if b.note %}<p class="note" dir="ltr">{{b.note}}</p>{% elif b.tags %}<p dir="auto">{{b.tags}}</p>{% endif %}
+    {% if staff %}
+      <h3>{{t('Library copies','نسخ المكتبة')}} <sup>{{b.total}}</sup></h3>
+      {% for c in copies if c.book==b.id %}
+        <div class="row unit"><img class="qr" src="/qr/C{{c.id}}" alt="C{{c.id}}" loading="lazy"><div class="copy-code"><b>C{{c.id}}</b>
+          <span class="badge {{'out' if c.loan or c.reading or b.reserved}}">{{t('On loan','مُعارة') if c.loan else t('Reading room','قاعة القراءة') if c.reading else t('Held for pickup','محجوز للاستلام') if b.reserved else t('On shelf','على الرف')}}</span></div>
+        {% if c.loan %}
+          {{quick('return','copy',c.id,t('Return','إرجاع'),true,c.loan)}}
+        {% elif c.reading %}
+          {{quick('finish','copy',c.id,t('End reading','إنهاء القراءة'),record=c.reading)}}
+        {% elif b.reserved %}
+          <a class="btn" href="/desk#queue">{{t('View queue','عرض الحجوزات')}}</a>
+        {% else %}
+          <a class="btn" href="/desk?copy=C{{c.id}}">{{t('Issue','إعارة')}}</a>
+          {{quick('read','copy',c.id,t('Read here','قراءة داخلية'))}}
+          {% if b.total>1 %}
+            {{quick('retire','copy',c.id,t('Retire','سحب'),true)}}
+          {% endif %}
+        {% endif %}
+        </div>
+      {% endfor %}
+      {% if not b.available %}
+        {{post('reserve')}}{{hidden('book',b.id)}}{{who()}}
+        {{save(t('Reserve title','حجز العنوان'))}}
+      {% endif %}
+      <details><summary>{{t('Manage title','إدارة الكتاب')}}</summary>
+      {{post('edit')}}{{hidden('book',b.id)}}{{bookfields(b)}}
+      {{save()}}
+      <div class="row">
+      {{quick('add','book',b.id,t('Add copy','إضافة نسخة'))}}
+      {{quick('archive','book',b.id,t('Archive title','أرشفة الكتاب'),true)}}
+      </div>
+      </details>
+    {% else %}
+      <p class="desk-hint">{{icon('info')}}{{t('Ask at the desk to register, read here, borrow or reserve this title.','اطلب من أمين المكتبة التسجيل أو القراءة أو الاستعارة أو الحجز.')}}</p>
+      <section class="related" hidden><h3>{{t('You might also like','قد يعجبك أيضًا')}}</h3><div></div></section>
+    {% endif %}
+    </div>
+    </dialog>
+  {% endfor %}
+  </section>
+  {% if books %}{% include "gallery.html" %}{% endif %}
+  <div class="empty" {{'hidden' if books}}>
+    {% set blank=personal and not (request.args.q or request.args.category or request.args.available) %}
+    <img src="/static/shelf.svg" alt="" width="172">
+    <h2>{{t('Your shelf is empty','رفّك فارغ') if blank else t('No matching books','لا توجد كتب مطابقة')}}</h2>
+    <p>{{t('Use the bookmark on a book to save it here.','استخدم علامة الحفظ على الكتاب لإضافته هنا.') if blank else t('Try a different title, author or topic.','جرّب عنوانًا أو مؤلفًا أو موضوعًا آخر.')}}</p>
+    <a class="btn" href="{{'/?shelf=1' if personal and not blank else '/catalog'}}">{{icon('bookmark') if personal and not blank else icon('library')}}{{t('Back to my shelf','العودة إلى رفّي') if personal and not blank else t('Browse the catalog','تصفح الفهرس')}}</a>
+  </div>
+{% else %}
+  <div class="bar mast {{page}}">
+  <h1>{{names[page]}}</h1><small>{{role|upper}} · {{today}}</small>
+  </div>
+  {% if page=='desk' %}
+    <div class="desk-panels">
+    <section class="panel issue">
+    <h2>{{icon('book-plus')}}{{t('Issue a book','إعارة كتاب')}}</h2><p>{{days}} {{t('days','يوم')}} · {{limit}} {{t('books per member','كتب لكل عضو')}} · {{rate}} {{t('EGP per late day','جنيه عن كل يوم تأخير')}}</p>
+    {{post('borrow','/desk')}}
+    <div class="actions">{{who(request.args.get('member',''))}}<label>{{t('Copy','النسخة')}}<input name="copy" required list="items" value="{{request.args.get('copy','')}}" placeholder="C2"></label>
+    <button class="primary">{{t('Check out','إعارة')}}</button>
+    </div>
+    {% for b in editions %}<template id="art-{{b.id}}">{{cover(b)}}</template>{% endfor %}
+    <div class="slip" aria-live="polite">
+      <div><i class="avatar">{{icon('user-round')}}</i><span>{{t('Member','العضو')}}<strong id="reader"></strong></span></div>
+      <div><span id="jacket"></span><span>{{t('Book','الكتاب')}}<strong id="edition"></strong><small id="notice" class="out"></small></span></div>
+      <div><span>{{t('Due','موعد الرد')}}<strong>{{due}}</strong></span></div>
+    </div>
+    </form>
+    <video hidden muted playsinline></video><input hidden id="upload" type="file" accept="image/*">
+    <div class="actions">
+    <button type="button" class="plain" onclick="scan()">{{icon('scan-line')}}{{t('Scan QR','مسح رمز')}}</button>
+    <button class="plain" onclick="document.getElementById('upload').click()">{{icon('image')}}{{t('Read QR from image','قراءة رمز من صورة')}}</button><span id="status"></span>
+    </div>
+    <script src="/static/jsQR.js"></script>
+    </section>
+    <section class="panel queue">
+    <h2 id="queue">{{icon('list-ordered')}}{{t('Reservation queue','قائمة الحجز')}} <sup>{{holds|length}}</sup></h2>
+    {% for r in holds %}
+      <div class="row"><b>{{r.title}}</b><span>M{{r.member}} · {{r.name}}</span>
+      {% if r.pickup %}
+        <a class="btn primary pickup" href="/desk?member=M{{r.member}}&copy=C{{r.pickup}}">{{icon('check')}}{{t('Prepare pickup','تجهيز الاستلام')}} · C{{r.pickup}}</a>
+      {% else %}
+        <span>{{t('Queue position','ترتيب الحجز')}} · {{r.position}}</span>
+      {% endif %}
+      {{quick('cancel','reservation',r.id,t('Cancel','إلغاء'),true)}}
+      </div>
+    {% else %}
+      <p>{{t('No pending reservations.','لا توجد حجوزات معلقة.')}}</p>
+    {% endfor %}
+    </section>
+    <section class="panel reading">
+    <h2>{{icon('armchair')}}{{t('Reading room','قاعة القراءة')}}</h2>
+    <p>{{t('Record on-site reading without a membership.','سجّل القراءة داخل المكتبة دون عضوية.')}}</p>
+    {{post('read')}}
+    <div class="actions"><input required name="copy" list="items" placeholder="{{t('Copy ID','رقم النسخة')}}">
+    <button>{{t('Start reading','بدء القراءة')}}</button>
+    </div>
+    </form>
+    {% for r in readings if not r.finished %}
+      <div class="row"><b>C{{r['copy']}} · {{r.title}}</b>{{r.started}} UTC
+      {{quick('finish','copy',r['copy'],t('Finish','إنهاء'),record=r.id)}}
+      </div>
+    {% else %}
+      <p class="room-state">{{icon('armchair')}}{{t('No active visits','لا توجد زيارات نشطة')}}</p>
+    {% endfor %}
+    </section>
+    </div>
+  {% elif page=='members' %}
+    <div class="bar directory">
+    <label>{{icon('search')}}<input id="filter" type="search" aria-label="{{t('Find member','بحث عن عضو')}}" placeholder="{{t('Name, ID or email','الاسم أو الرقم أو البريد')}}"></label>
+    <div class="segments">
+    {% for group,label in [('all',t('All','الكل')),('borrowing',t('With loans','معهم كتب')),('late',t('Overdue','متأخرة'))] %}
+      <button type="button" data-group="{{group}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{label}}</button>
+    {% endfor %}
+    </div>
+    <output id="people-count"></output>
+    {{popup('register',t('Register member','تسجيل عضو'),'plus','primary')}}
+    </div>
+    {{modal('register',t('New member','عضو جديد'))}}
+    {{post('register')}}
+    {{field('name',t('Name','الاسم'))}}
+    {{field('email',t('Email','البريد'),'','email')}}
+    {{save()}}
+    </dialog>
+    <section class="directory-grid">
+    {% for m in members %}
+      <article class="person panel" data-borrowing="{{m.open|length}}" data-late="{{m.fees}}" data-id="M{{m.id}}" style="--scene:url(/static/art/{{['moon','shire','code','gold','nebula','valley'][m.id%6]}}.webp)">
+      <div class="portrait"><i class="avatar">{{m.name[0]|upper}}</i><span class="badge {{'out' if not m.active}}">{{t('Active','نشط') if m.active else t('Suspended','موقوف')}}</span></div>
+      <div class="identity"><h2>{{m.name}}</h2><small>M{{m.id}} · {{m.email}}</small></div>
+      <div class="capacity"><span>{{t('Loans','إعارات')}} <strong>{{m.open|length}} / {{limit}}</strong></span>
+      {% for i in range(limit) %}<i class="{{'used' if i<m.open|length}}"></i>{% endfor %}
+      {% if m.fees %}<b class="out">{{t('Overdue','متأخرة')}}</b>{% endif %}</div>
+      <div class="member-tools"><div class="stack">
+        {% for l in m.open if l.edition %}<span title="{{l.title}}">{{cover(l.edition)}}</span>{% else %}<small>{{t('No open loans','لا توجد إعارات')}}</small>{% endfor %}
+      </div>
+      {{popup('m'~m.id,t('Member card','بطاقة العضوية'),'contact')}}
+      </div>
+      </article>
+      {{modal('m'~m.id,m.name)}}
+      <section class="card">
+      <div>Folio &nbsp; / &nbsp; {{t('Library card','بطاقة المكتبة')}}
+      <h2>{{m.name}}</h2>M{{m.id}} · {{m.email}}
+      </div><img class="qr" src="/qr/M{{m.id}}" alt="M{{m.id}}">
+      </section>
+      <div class="actions">
+        <button onclick="window.print()">{{icon('printer')}}{{t('Print card','طباعة البطاقة')}}</button>
+        <button type="button" data-qr="M{{m.id}}">{{icon('download')}}QR PNG</button>
+      </div>
+      <h3>{{t('Current loans','الإعارات الجارية')}} · {{m.open|length}} / {{limit}}</h3>
+      {% for l in m.open %}
+        <p><strong>C{{l['copy']}} · {{l.title}}</strong><br>{{t('Due','موعد الرد')}} {{l.due}}</p>
+      {% endfor %}
+      {% if m.fees %}<p class="out">{{t('Estimated late fees','غرامات التأخير المقدرة')}} · {{m.fees}} EGP</p>{% endif %}
+      {% if m.active and m.open|length < limit %}
+        <a class="btn" href="/desk?member=M{{m.id}}">{{icon('book-plus')}}{{t('Issue to this member','إعارة لهذا العضو')}}</a>
+      {% endif %}
+      {% for h in m.holds %}
+        <p>{{h.title}} · <a href="/desk#queue">{{t('Ready for pickup','جاهز للاستلام') if h.pickup else t('Queue position','ترتيب الحجز') ~ ' ' ~ h.position}}</a></p>
+      {% endfor %}
+      <details><summary>{{t('Returned books','الكتب المستردة')}} · {{m.loans|length - m.open|length}}</summary>
+      {% for l in m.loans|reverse if l.returned %}
+        <p>{{l.title}} · {{l.returned}} · {{l.fine}} EGP</p>
+      {% endfor %}</details>
+      <h3>{{t('Based on borrowing history','ترشيحات بناء على سجل الإعارة')}}</h3>
+      {% for b in m.picks %}
+        <a class="suggested" href="/catalog?q={{b.title|urlencode}}">{{cover(b)}}{{b.title}} ↗</a>
+      {% else %}
+        —
+      {% endfor %}
+      <details><summary>{{t('Edit membership','تعديل العضوية')}}</summary>
+      {{post('edit_member')}}{{hidden('member',m.id)}}
+      {{field('name',t('Name','الاسم'),m.name)}}
+      {{field('email',t('Email','البريد'),m.email,'email')}}
+      {{save()}}
+      {{quick('toggle','member',m.id,t('Suspend','إيقاف') if m.active else t('Reactivate','تفعيل'),true)}}
+      </details>
+      </dialog>
+    {% endfor %}
+    </section>
+    <p id="no-people" hidden>{{t('No members match this view.','لا يوجد أعضاء مطابقون.')}}</p>
+  {% elif page=='reports' %}
+    {% include 'insights.html' %}
+  {% else %}
+    <section class="panel backups">
+    <div><h2>{{t('Local snapshots','نسخ احتياطية محلية')}}</h2><p>{{t('Restore replaces all records. Only snapshots signed by this installation are accepted.','الاستعادة تستبدل كل السجلات. استخدم نسخة من هذا التثبيت فقط.')}}</p><a class="btn" href="/backup">{{icon('download')}}{{t('Download backup','تنزيل نسخة')}}</a></div>
+    {{post('restore')}}<input type="file" required name="snapshot" accept=".folio"><label class="check"><input type="checkbox" name="confirm" required>{{t('Replace current data','استبدال البيانات الحالية')}}</label>
+    {{save(t('Restore','استعادة'))}}
+    </section>
+    <h2>{{t('Audit log','سجل العمليات')}} · UTC</h2>
+    {% for e in events %}
+      <div class="row"><b>{{e.action}}</b><span>{{e.details}}</span>{{e.staff}} · {{e.stamp}}
+      </div>
+    {% endfor %}
+  {% endif %}
+  {% if page in ('desk','reports') %}
+    <div class="bar" id="history">
+    <h2>{{t('Open loans','إعارات جارية') if page=='desk' else t('Loan history','سجل الإعارات')}}</h2><a class="btn" href="/export.csv">{{icon('download')}} CSV</a>
+    </div>
+    <div class="actions loan-tools">
+      <input type="search" id="loan-search" value="{{request.args.get('find','')}}" aria-label="{{t('Find loan','بحث عن إعارة')}}" placeholder="{{t('Title, member or copy ID','العنوان أو العضو أو النسخة')}}">
+      <select id="loan-status" aria-label="{{t('Loan status','حالة الإعارة')}}">
+        <option value="">{{t('All statuses','كل الحالات')}}</option>
+        <option value="late">{{t('Overdue','متأخرة')}}</option>
+        <option value="open">{{t('On time','في الموعد')}}</option>
+        {% if page=='reports' %}<option value="closed">{{t('Returned','تم الإرجاع')}}</option>{% endif %}
+      </select>
+      <output id="loan-count" aria-live="polite"></output>
+    </div>
+    {% for l in (active if page=='desk' else history) %}
+      <div class="row loan" data-copy="C{{l['copy']}}" data-status="{{'closed' if l.returned else 'late' if l.late else 'open'}}">
+      {% if l.edition and l.edition.art is not none %}{{cover(l.edition)}}{% endif %}
+      <b>C{{l['copy']}} · {{l.title}}</b><span>M{{l.member}} · {{l.name}}</span>
+      <span>{{t('Issued','إعارة')}} {{l.issued}}<br>{{t('Due','موعد الرد')}} {{l.due}}</span>
+      <span class="{{'out' if l.fine}}">{% if l.late %}{{l.late}} {{t('days overdue','أيام تأخير')}} · {% endif %}{{l.fine}} EGP</span>
+      {% if l.returned %}
+        ✓ {{t('Returned','إرجاع')}} {{l.returned}}
+      {% else %}
+        {{quick('return','copy',l['copy'],t('Return','إرجاع'),true,l.id)}}
+      {% endif %}
+      </div>
+    {% endfor %}
+    <p id="no-loans" hidden>{{t('No loans match this view.','لا توجد إعارات مطابقة.')}}</p>
+  {% endif %}
+{% endif %}
+</main><footer><img src="/static/folio.svg" width="28" alt="">Folio &nbsp; / &nbsp; {{t('Tanta University Library','مكتبة جامعة طنطا')}}</footer></body></html>

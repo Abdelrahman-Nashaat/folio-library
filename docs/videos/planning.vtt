@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.500
+Open the project guide. Each phase links to the report and the relevant diagram. The first model reconstructs the manual desk.
+
+00:00:08.500 --> 00:00:17.167
+The manual workflow is a scenario to validate with staff. A catalog entry alone cannot tell a reader who currently has the last copy.
+
+00:00:17.167 --> 00:00:26.500
+To validate the assumptions, we would watch a checkout, compare the shelf with the paper register and ask staff how they handle a late return or a missing card.
+
+00:00:26.500 --> 00:00:34.667
+A visitor wants to search and read inside the library. A member also wants to take a book home. Those goals lead to different permissions.
+
+00:00:34.667 --> 00:00:46.500
+We grouped the wishes into eight user stories. Search, on-site reading, registration and borrowing form the core. Returns, reservations, inventory and reporting complete the cycle.
+
+00:00:46.500 --> 00:00:54.500
+Each functional requirement has an acceptance criterion. A copy being read on site must remain unavailable for a home loan.
+
+00:00:54.500 --> 00:01:05.000
+Quality requirements apply across workflows. They cover offline persistence, role restrictions, simultaneous requests, bilingual search and backup recovery.
+
+00:01:05.000 --> 00:01:13.000
+Follow the fourth user story to requirement four, the borrowing use case, and test four. It belongs to the second iteration.
+
+00:01:13.000 --> 00:01:23.500
+After planning, the first iteration supplies catalog and member records. The second adds reading, checkout and return. The third handles reservations and reporting.
+
+00:01:23.500 --> 00:01:31.000
+The original design assumes one library desk on an existing laptop. Training and data entry still cost staff time.
+
+00:01:31.000 --> 00:01:42.833
+Paper requires manual reconciliation. A spreadsheet still relies on staff to protect the rules. An existing package needs a fit assessment. We chose a local prototype for one desk.
+
+00:01:42.833 --> 00:01:53.500
+Our illustrative plan allows twenty-four hours for analysis and models, forty for development and sixteen for verification. At twenty hours a week that takes four weeks.
+
+00:01:53.500 --> 00:02:05.000
+Development, training and migration cost nine thousand five hundred Egyptian pounds up front. Annual running costs add two thousand one hundred. Over five years the total is twenty thousand.
+
+00:02:05.000 --> 00:02:15.500
+Twenty transactions a day over two hundred and forty days, saving a minute and a half each, frees a hundred and twenty hours a year. We value that time at nine thousand pounds.
+
+00:02:15.500 --> 00:02:25.833
+The five-year estimate values time saved at twenty transactions a day. Saving ninety seconds per transaction gives a net value of twenty-five thousand Egyptian pounds.
+
+00:02:25.833 --> 00:02:38.000
+Five years of benefits are worth forty-five thousand pounds. Dividing by the cost gives a benefit to cost ratio of two point two five. Simple payback takes about sixteen and a half months.
+
+00:02:38.000 --> 00:02:47.833
+Reduce the saving to thirty seconds. The estimate turns into a five-thousand-pound loss. A real pilot should measure how much time the desk actually saves.
+
+00:02:47.833 --> 00:02:58.167
+These figures estimate reusable staff time. We recommend a timed pilot, with paper forms available during the switch and a check that every fallback entry is reconciled.

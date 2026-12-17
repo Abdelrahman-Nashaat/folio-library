@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Open the first activity diagram and choose Edit. Work on a copy so that the original atlas stays intact.
+
+00:00:07.000 --> 00:00:13.500
+Select Insert action. The plus signs show where the editor can split a connector into two arrows.
+
+00:00:13.500 --> 00:00:19.167
+Choose a connector and type Check shelf. Apply the change to give the new action its name.
+
+00:00:19.167 --> 00:00:24.333
+Trace the two arrows through the new action. The surrounding sequence stays connected.
+
+00:00:24.333 --> 00:00:31.167
+Undo the label and the insertion to restore the earlier diagram. Redo both steps to bring the change back.
+
+00:00:31.167 --> 00:00:37.667
+Save the draw dot I O file. It contains all twenty-five models, including the changed activity.
+
+00:00:37.667 --> 00:00:45.167
+Open the saved file and find Check shelf again. This verifies the edit survived a complete save and reload.

@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.500
+Start with the current workflow. Follow the arrows from a reader's request through the index and the shelf check. The diamonds represent decisions.
+
+00:00:08.500 --> 00:00:19.500
+The filled circle marks the beginning. A rounded box represents work. At each diamond, follow the branch whose condition is true. The ring around the final dot marks completion.
+
+00:00:19.500 --> 00:00:27.667
+The proposed workflow checks copy availability and membership before handing out a book. A visitor can still read inside the library.
+
+00:00:27.667 --> 00:00:36.333
+The hierarchy divides the system into smaller services. These groups help the team estimate effort and decide which records to build first.
+
+00:00:36.333 --> 00:00:44.833
+In iteration one, visitors search and staff create member and inventory records. Each oval represents a goal an actor can achieve.
+
+00:00:44.833 --> 00:00:56.500
+The box defines the software boundary. The actors outside it represent roles. A line to a use case means that role participates in that goal. It does not specify execution order.
+
+00:00:56.500 --> 00:01:04.500
+Iteration two connects the librarian to reading sessions, loans and returns. Look at which operations require a member.
+
+00:01:04.500 --> 00:01:12.833
+Iteration three introduces reservations and reports. The administrator also has access to the audit log and recovery tools.
+
+00:01:12.833 --> 00:01:22.000
+Follow a browser request through Flask to the library service. The service enforces the borrowing rules and uses SQLite to store the results.
+
+00:01:22.000 --> 00:01:29.500
+A title can have many copies. A copy can have many loans over time, but only one open loan at a time.
+
+00:01:29.500 --> 00:01:40.167
+The numbers beside each relationship describe how many records can be connected. A reservation belongs to a title so any suitable returned copy can serve the first member.
+
+00:01:40.167 --> 00:01:48.500
+The foreign keys connect records. A loan points to a physical copy and a member. A reservation points to a title instead.
+
+00:01:48.500 --> 00:01:59.833
+For each use case, the actor-system model pairs a user action with the visible response. The object interaction model explains which internal participants exchange messages to produce it.
+
+00:01:59.833 --> 00:02:12.167
+In each pair, the first diagram analyzes the manual process. The second describes the software design. Vertical lines represent participants over time. Read horizontal arrows in order.

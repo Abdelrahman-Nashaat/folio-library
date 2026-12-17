@@ -1,0 +1,29 @@
+<dialog id="exhibit" aria-label="{{t('Book gallery','معرض الكتب')}}" dir="ltr">
+  <div class="hall">
+    <div class="hall-bar">
+      <div class="hall-logo"><img src="/static/folio.svg" alt=""> Folio <i></i><span>{{t('Gallery','المعرض')}}</span></div>
+      <div class="hall-tools">
+        <button id="mix" aria-label="{{t('Random book','كتاب عشوائي')}}" title="{{t('Random book','كتاب عشوائي')}}">{{icon('shuffle')}}</button>
+        <button id="expand" aria-label="{{t('Fullscreen','ملء الشاشة')}}" title="{{t('Fullscreen','ملء الشاشة')}}" aria-pressed="false">{{icon('maximize')}}</button>
+        <button id="leave" autofocus aria-label="{{t('Close gallery','إغلاق المعرض')}}">{{icon('x')}}</button>
+      </div>
+    </div>
+    <div class="rack" aria-label="{{t('Swipe to browse','اسحب للتصفح')}}"></div>
+    <div class="hall-info" aria-live="polite">
+      <div class="hall-category"></div>
+      <h2 dir="auto"></h2>
+      <div class="hall-meta"><span dir="auto"></span><i></i><strong></strong></div>
+      <div class="hall-tools">
+        <button id="open-title">{{t('View book','عرض الكتاب')}} {{icon('arrow-up-right')}}</button>
+        <button type="button" class="mark" data-save="" aria-label="{{t('Save to my shelf','حفظ على رفّي')}}" aria-pressed="false">{{icon('bookmark')}}</button>
+      </div>
+    </div>
+    <div class="hall-nav">
+      <button id="back-title" aria-label="{{t('Previous title','العنوان السابق')}}">{{icon('arrow-left')}}</button>
+      <output id="index"></output>
+      <input type="range" min="1" step="1" value="1" aria-label="{{t('Book position','ترتيب الكتاب')}}">
+      <span id="extent"></span>
+      <button id="next-title" aria-label="{{t('Next title','العنوان التالي')}}">{{icon('arrow-right')}}</button>
+    </div>
+  </div>
+</dialog>

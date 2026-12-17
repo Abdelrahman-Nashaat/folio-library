@@ -1,0 +1,54 @@
+<section class="world {{'checkout-demo' if demo}}" dir="ltr" aria-label="{{t('Live checkout','تجربة الإعارة') if demo else t('Featured books','كتب مختارة')}}">
+  <div class="horizons" aria-hidden="true">
+    {% for b in worlds %}
+      <img class="{{'active' if loop.first}}" src="/static/art/{{b.scene}}.webp" alt="">
+    {% endfor %}
+  </div>
+  <div class="dust" aria-hidden="true"></div>
+  <div class="introductions" aria-live="polite" aria-atomic="true">
+    {% for b in worlds %}
+    <article data-art="{{b.art}}" data-scene="{{b.scene}}" {{'hidden' if not loop.first}}>
+      {% if demo %}
+        {% include "checkout.html" %}
+      {% else %}
+      <div class="selection">{{icon('sparkles')}} {{t('Featured','اختياراتنا')}} <i></i> {{b.category}}</div>
+      <h1>{{b.title}}</h1>
+      <em>{{b.author}}</em>
+      <p>{{b.note}}</p>
+      <div class="actions">
+        <button class="read" onclick="document.getElementById('b{{b.id}}').showModal()">{{t('View book','عرض الكتاب')}} {{icon('arrow-up-right')}}</button>
+        {{mark(b)}}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <div class="object">
+    <button class="inspect" aria-label="{{t('Enlarge book','تكبير الكتاب')}}" aria-pressed="false" disabled>
+      {% for b in worlds %}{{cover(b)}}{% endfor %}
+    </button>
+    <button class="turn" title="{{t('Flip book','اقلب الكتاب')}}" hidden>{{icon('rotate-3d')}} <span>{{t('Drag to rotate','اسحب للتدوير')}}</span></button>
+  </div>
+  <div class="reel">
+    {% if demo %}
+    <ol class="steps">
+      {% for label in [t('Ready','جاهز'), t('On loan','مُعار'), t('Returned','تم الإرجاع')] %}
+        <li {{'aria-current=step' if loop.index==demo.step}}><span>0{{loop.index}}</span>{{label}}</li>
+      {% endfor %}
+    </ol>
+    <a class="trail" href="/reports?find=C4#history">{{t('C4 loan history','سجل إعارات C4')}} {{icon('arrow-up-right')}}</a>
+    {% else %}
+    <div class="steer">
+      <button aria-label="{{t('Previous book','الكتاب السابق')}}">{{icon('arrow-left')}}</button>
+      <button aria-label="{{t('Next book','الكتاب التالي')}}">{{icon('arrow-right')}}</button>
+      <div class="counter" aria-hidden="true"><b>01</b><span><i></i></span>{{'%02d'|format(worlds|length)}}</div>
+    </div>
+    <div class="frames">
+      {% for b in worlds %}
+      <button title="{{b.title}}" aria-label="{{b.title}}" aria-pressed="{{'true' if loop.first else 'false'}}"><img src="/static/art/{{b.scene}}.webp" alt=""></button>
+      {% endfor %}
+    </div>
+    <a class="down" href="#collection">{{t('Collection','المجموعة')}} {{icon('arrow-down')}}</a>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Folio · Engineering lab</title>
+  <link rel="icon" href="/static/folio.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/lab.css">
+  <script src="/static/lucide.min.js" defer></script>
+  <script src="/static/lab.js" defer></script>
+</head>
+{% macro icon(name) %}<i data-lucide="{{name}}"></i>{% endmacro %}
+<body>
+<header>
+  <a class="brand" href="/catalog"><img src="/static/folio.svg" alt="">Folio</a>
+  <nav aria-label="Engineering lab">
+    <a href="#checks">{{icon('list-checks')}}Verification</a>
+    <a href="#models">{{icon('workflow')}}Models</a>
+    <a href="#policy">{{icon('calendar-clock')}}Loan policy</a>
+    <a href="#cost">{{icon('chart-no-axes-combined')}}Feasibility</a>
+  </nav>
+  <a href="/demo" class="live">{{icon('arrow-up-right')}}Live checkout</a>
+</header>
+<main>
+  <div class="banner">
+    <div class="kicker">{{icon('graduation-cap')}} CCE 418 <i></i> Engineering lab</div>
+    <h1 id="heading">Acceptance checks</h1>
+    <p id="subheading">Trace each requirement from the report to a working test.</p>
+  </div>
+  <section id="checks">
+    <div class="runbar">
+      <div>
+        <div class="score"><strong id="summary" role="status">0 of 13 tested</strong><span id="counts"></span></div>
+        <div class="track" aria-hidden="true">{% for c in cases %}<i></i>{% endfor %}</div>
+      </div>
+      <div class="actions">
+        <button id="print" disabled aria-label="Print results" title="Print results">{{icon('printer')}}</button>
+        <button id="export" disabled>{{icon('download')}} Save results</button>
+        <button id="run" class="primary">{{icon('play')}} Run all checks</button>
+      </div>
+    </div>
+    <div class="workbench">
+      <aside>
+        {% for c in cases %}
+          {% if loop.index in (1,9) %}<h3>{{'Functional' if loop.first else 'Quality'}} <span>{{8 if loop.first else 5}}</span></h3>{% endif %}
+          <button class="entry" data-id="{{c.id}}"><small>{{c.id}}</small>{{c.title}}<span class="lamp" aria-label="Untested"></span></button>
+        {% endfor %}
+      </aside>
+      <article id="case">
+        <div class="bar">
+          <div class="kicker" id="trace"></div>
+          <button id="one">{{icon('play')}} <span>Run T04</span></button>
+        </div>
+        <h2 id="title"></h2>
+        <p id="rule"></p>
+        <div id="links" class="actions"></div>
+        <div class="results" id="observations" aria-live="polite"></div>
+        <details id="extension">
+          <summary>{{icon('git-branch')}}<span id="extension-title"></span><strong id="branch-state"></strong>{{icon('chevron-down')}}</summary>
+          <div class="branch-content">
+            <div class="kicker">ASIM extension</div>
+            <dl>
+              <dt>Actor action</dt><dd id="actor"></dd>
+              <dt>System response</dt><dd id="response"></dd>
+              <dt>Next action</dt><dd id="recovery"></dd>
+            </dl>
+            <div id="integrity" class="results"></div>
+            <p class="source">Folio compares every row in the book, copy, member, loan, reading, reservation and audit tables before and after the request.</p>
+          </div>
+        </details>
+        <div id="model">
+          <div class="bar">
+            <div class="switch" aria-label="Sequence diagrams">
+              <button id="design">Design</button><button id="analysis">Manual</button>
+            </div>
+            <a id="edit" class="live" target="_blank" rel="noopener">{{icon('pencil-line')}} Edit diagram</a>
+          </div>
+          <iframe id="diagram" title="Sequence diagram"></iframe>
+        </div>
+        <p class="source" id="implementation"></p>
+      </article>
+    </div>
+  </section>
+  <section id="models" hidden>
+    <div class="model-tools">
+      <select aria-label="Project model" id="model-list">
+        <optgroup label="Analysis and architecture">
+          {% for label in ['Manual activity','Proposed activity','System hierarchy','Use cases · Discovery','Use cases · Circulation','Use cases · Operations','Architecture','Domain model','Database schema'] %}
+          <option value="{{loop.index}}">{{'%02d'|format(loop.index)}} · {{label}}</option>
+          {% endfor %}
+        </optgroup>
+        <optgroup label="Object interactions">
+          {% for c in cases if c.design %}
+          <option value="{{c.analysis}}">{{c.analysis}} · {{c.title}} · Manual</option>
+          <option value="{{c.design}}">{{c.design}} · {{c.title}} · Design</option>
+          {% endfor %}
+        </optgroup>
+      </select>
+      <div class="actions">
+        <a id="atlas" class="live" target="_blank" rel="noopener">{{icon('file-text')}} Atlas PDF</a>
+        <a id="draw" class="btn primary" target="_blank" rel="noopener">{{icon('pencil-line')}} Edit model</a>
+      </div>
+    </div>
+    <iframe id="preview" title="Selected model"></iframe>
+  </section>
+  <section id="policy" hidden>
+    <div class="experiment">
+      <div class="control">
+        <div class="kicker">FR04 <i></i> Change request</div>
+        <h2>New loan period</h2>
+        <p>Issue C2 under the 14-day rule. Change the period, then issue C4 on the same day. Return both on 18 December.</p>
+        <label for="days">New loans <output id="period" for="days">21 days</output></label>
+        <input id="days" type="range" min="1" max="60" value="21">
+        <div class="bounds"><span>1 day</span><span>60 days</span></div>
+        <button class="primary" id="apply">{{icon('play')}} Run both loans</button>
+        <a href="/lab/file/report#page=18" target="_blank" rel="noopener" class="live">{{icon('book-open')}} Report · page 18</a>
+      </div>
+      <article>
+        <div class="kicker">Expected deadlines</div>
+        <h2>Two loans, one return date</h2>
+        <p>Both loans start on 1 December 2026. The desk charges EGP 2 for each late day.</p>
+        <div class="dates">
+          <div id="old"></div><div id="new"></div>
+        </div>
+        <div class="results" id="policy-result" aria-live="polite"></div>
+        <div class="actions">
+          <a class="live" href="#T04">{{icon('arrow-right')}} T04 · Checkout</a>
+          <a class="live" href="#T05">{{icon('arrow-right')}} T05 · Returns</a>
+          <a class="live" href="/lab/file/editor?page=17" target="_blank" rel="noopener">{{icon('pencil-line')}} Edit sequence</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="cost" hidden>
+    <div class="experiment">
+      <div class="control">
+        <div class="kicker">Planning <i></i> Five years</div>
+        <h2>Desk activity</h2>
+        <p>Estimate the value of staff time freed by a faster desk. All figures are illustrative.</p>
+        {% for id,label,min,max,base in [('traffic','Transactions per day',1,60,20),('seconds','Seconds saved per transaction',0,180,90),('wage','Hourly rate in EGP',25,200,75)] %}
+        <label for="{{id}}">{{label}}<output id="{{id}}-value" for="{{id}}">{{base}}</output></label>
+        <input id="{{id}}" type="range" min="{{min}}" max="{{max}}" value="{{base}}">
+        {% endfor %}
+        <button id="reset">{{icon('rotate-ccw')}} Reset assumptions</button>
+        <a href="/lab/file/report#page=5" class="live" target="_blank" rel="noopener">{{icon('book-open')}} Report · page 5</a>
+      </div>
+      <article>
+        <div class="kicker">Five-year net value</div>
+        <h2 id="net" aria-live="polite"></h2>
+        <p id="verdict"></p>
+        <div class="legend"><span>Value of time</span><span>Total cost</span></div>
+        <svg id="chart" viewBox="0 0 680 265" role="img" aria-label="Cumulative cost and benefit over five years"></svg>
+        <div class="metrics">
+          <div>Benefit / cost<strong id="ratio"></strong></div>
+          <div>Simple payback<strong id="payback"></strong></div>
+          <div>Break-even traffic<strong id="minimum"></strong></div>
+        </div>
+        <p class="source">240 working days per year. Initial cost of EGP 9,500 plus EGP 2,100 per year. The hourly rate values time saved. Cost assumptions stay fixed. No discounting.</p>
+      </article>
+    </div>
+  </section>
+  <footer>Each run uses a fresh temporary database. Your saved and rehearsal records stay separate.</footer>
+</main>
+<div id="printout"></div>
+<script type="application/json" id="data">{{cases|tojson}}</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+main > section {
+  padding-block: 30px 8px;
+}
+.labels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 14px;
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--paper);
+  border: 1px dashed var(--muted);
+  border-radius: 9px;
+  padding: 15px;
+  break-inside: avoid;
+}
+.label strong {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 3px 0 8px;
+}
+.label button {
+  min-height: 32px;
+  padding: 5px 11px;
+}
+@page {
+  size: A4;
+  margin: 12mm;
+}
+@media print {
+  body,
+  .label {
+    background: white !important;
+    color: black !important;
+  }
+  header,
+  section,
+  .label button {
+    display: none;
+  }
+  main {
+    width: 100%;
+    margin: 0;
+  }
+  .labels {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2mm;
+  }
+  .label {
+    min-height: 30mm;
+    border: 1px dashed #999;
+    border-radius: 0;
+    padding: 2mm;
+    font-size: 10pt;
+  }
+  .label .qr {
+    width: 25mm;
+    height: 25mm;
+  }
+  .label strong {
+    margin: 0;
+  }
+}

@@ -1,0 +1,33 @@
+{% set failed = notices|selectattr(0,'equalto','Wrong PIN')|list %}
+{% set selected_role = 'librarian' if failed and failed[0][1]=='librarian' else 'admin' %}
+<dialog id="login" aria-labelledby="sign-heading">
+  <button class="close plain" aria-label="{{t('Close','إغلاق')}}" onclick="this.parentNode.close()">{{icon('x')}}</button>
+  <div class="login-layout">
+    <div class="door">
+      <div dir="ltr"><img src="/static/folio.svg" alt="">Folio</div>
+      <small>{{t('Tanta University Library','مكتبة جامعة طنطا')}}</small>
+    </div>
+    {{post('login')}}
+      <h2 id="sign-heading">{{t('Staff sign in','دخول الموظفين')}}</h2>
+      {% if web_demo %}<p>{{t('Temporary demo. Use fictional data only.','تجربة مؤقتة. استخدم بيانات وهمية فقط.')}}</p>{% endif %}
+      <fieldset>
+        <legend>{{t('Choose a role','اختر دورًا')}}</legend>
+        <div class="roles">
+          {% for key,text,symbol,pin in [('admin',t('Administrator','مسؤول'),'shield-check','4180'),('librarian',t('Librarian','أمين المكتبة'),'book-open','4181')] %}
+          <label>
+            <input type="radio" name="role" value="{{key}}" {{'checked' if key==selected_role}}>
+            {{icon(symbol)}}<strong>{{text}}</strong><span>PIN {{pin}}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <label for="pin">{{t('Demo PIN','الرمز التجريبي')}}</label>
+      <div class="pin-box">
+        <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="• • • •" required maxlength="4" autofocus {% if failed %}aria-invalid="true" aria-describedby="pin-error"{% endif %}>
+        <button type="button" id="reveal" class="plain" aria-label="{{t('Show PIN','إظهار الرمز')}}" aria-pressed="false">{{icon('eye')}}{{icon('eye-off')}}</button>
+      </div>
+      {% if failed %}<p id="pin-error" class="out" role="alert">{{t('Wrong PIN. Check the number for your role.','الرمز غير صحيح. راجع الرقم الخاص بدورك.')}}</p>{% endif %}
+      <button class="primary">{{t('Sign in','دخول')}}{{icon('arrow-right')}}</button>
+    </form>
+  </div>
+</dialog>

@@ -1,0 +1,5 @@
+<svg viewBox="0 0 48 43" xmlns="http://www.w3.org/2000/svg" fill="#f2c885">
+<path d="M24 0 Q24 9 31 10 Q24 11 24 20 Q24 11 17 10 Q24 9 24 0"/>
+<path id="leaf" d="M22.8 38 Q20 21 1 17 L1 33 Q13 33 22.8 38 M22 34 Q19 18 5 10 L5 16 Q17 20 22 34 M22.7 30 Q22 17 11 6 L11 12 Q19 18 22.7 30"/>
+<use href="#leaf" transform="translate(48) scale(-1 1)"/>
+</svg>

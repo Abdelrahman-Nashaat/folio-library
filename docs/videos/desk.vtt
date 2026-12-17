@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Choose librarian or administrator and enter the demo PIN on the role card. Only the administrator can inspect the audit log or restore a backup.
+
+00:00:09.000 --> 00:00:16.167
+Register a visitor with a name and a unique email address. Use fictional details for this demonstration.
+
+00:00:16.167 --> 00:00:25.000
+Layla now appears as member seven. Another reader can share her name, but reusing her email would create a duplicate, so the system rejects it.
+
+00:00:25.000 --> 00:00:34.000
+Staff can update the card or suspend the account. A suspended member cannot borrow. Any waiting list entries must be cancelled before suspension.
+
+00:00:34.000 --> 00:00:43.000
+Open Noor Ali's card. Her member number is M six. The QR code identifies her at the desk and the card shows her borrowing limit.
+
+00:00:43.000 --> 00:00:54.000
+Now a new title arrives. The librarian enters the title, author, category and keywords. Saving the form creates the catalog record and the first physical copy.
+
+00:00:54.000 --> 00:01:02.833
+A second copy gets its own number under the same title. Only free copies can be retired, and an active title must keep at least one copy.
+
+00:01:02.833 --> 00:01:11.333
+Open Clean Code. Copy C four is available while C five is on loan. Each physical copy has a separate identifier.
+
+00:01:11.333 --> 00:01:19.500
+Print the labels or download an individual code. The circulation desk can also read a QR image when no camera is connected.
+
+00:01:19.500 --> 00:01:28.167
+Enter M six and C four. Check the member, cover and due date before confirming. New loans normally last fourteen days.
+
+00:01:28.167 --> 00:01:38.833
+Before saving, Folio checks that the account is active, the borrower has fewer than three open loans and they do not already hold this title. It also checks the copy and the queue.
+
+00:01:38.833 --> 00:01:45.167
+The last available copy is now on loan. A second attempt to borrow the same copy will fail.
+
+00:01:45.167 --> 00:01:52.500
+Return C four. There is one free copy again, and Noor's borrowing history still includes the completed loan.
+
+00:01:52.500 --> 00:02:00.500
+Open the member card again. Folio uses the words in previously borrowed books to suggest related titles such as Refactoring.

@@ -1,0 +1,69 @@
+test_atomic_issue (test_folio.Flows.test_atomic_issue) ... ok
+test_blank_and_prefilled_checkout (test_folio.Flows.test_blank_and_prefilled_checkout) ... ok
+test_catalog_safety (test_folio.Flows.test_catalog_safety) ... ok
+test_checkout_demo_is_staff_only_and_temporary (test_folio.Flows.test_checkout_demo_is_staff_only_and_temporary) ... ok
+test_current_labels_only (test_folio.Flows.test_current_labels_only) ... ok
+test_duplicate_reservation_and_hold_protection (test_folio.Flows.test_duplicate_reservation_and_hold_protection) ... ok
+test_exports (test_folio.Flows.test_exports) ... ok
+test_held_copy_visibility (test_folio.Flows.test_held_copy_visibility) ... ok
+test_jackets_follow_metadata (test_folio.Flows.test_jackets_follow_metadata) ... ok
+test_languages (test_folio.Flows.test_languages) ... ok
+test_limit_and_due (test_folio.Flows.test_limit_and_due) ... ok
+test_member (test_folio.Flows.test_member) ... ok
+test_member_summary (test_folio.Flows.test_member_summary) ... ok
+test_offline_restart (test_folio.Flows.test_offline_restart) ... ok
+test_permissions (test_folio.Flows.test_permissions) ... ok
+test_preview_scope_and_artwork (test_folio.Flows.test_preview_scope_and_artwork) ... ok
+test_priority (test_folio.Flows.test_priority) ... ok
+test_reading (test_folio.Flows.test_reading) ... ok
+test_recovery (test_folio.Flows.test_recovery) ... ok
+test_rehearsal_isolation (test_folio.Flows.test_rehearsal_isolation) ... ok
+test_related_titles (test_folio.Flows.test_related_titles) ... ok
+test_return (test_folio.Flows.test_return) ... ok
+test_search_and_ranking (test_folio.Flows.test_search_and_ranking) ... ok
+test_shelf_is_private_to_browser (test_folio.Flows.test_shelf_is_private_to_browser) ... ok
+test_stale_reading_cannot_finish_later_visit (test_folio.Flows.test_stale_reading_cannot_finish_later_visit) ... ok
+test_stale_return_cannot_close_later_loan (test_folio.Flows.test_stale_return_cannot_close_later_loan) ... ok
+test_titles (test_folio.Flows.test_titles) ... ok
+test_all_scenarios_leave_rehearsal_unchanged (test_lab.LabTests.test_all_scenarios_leave_rehearsal_unchanged) ... ok
+test_correct_rejection_with_side_effect_is_detected (test_lab.LabTests.test_correct_rejection_with_side_effect_is_detected) ... ok
+test_lab_access_and_files (test_lab.LabTests.test_lab_access_and_files) ... ok
+test_mismatch_is_reported (test_lab.LabTests.test_mismatch_is_reported) ... ok
+test_policy_boundaries_and_original_due_dates (test_lab.LabTests.test_policy_boundaries_and_original_due_dates) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 11.240s
+
+OK
+PNG labels and membership QR round trip passed
+Rehearsal, filters and queue pickup passed
+Live checkout, available copies and C4 history passed
+en catalog 390
+en desk 390
+en members 390
+en reports 390
+en admin 390
+en labels 390
+en demo 390
+ar catalog 390
+ar desk 390
+ar members 390
+ar reports 390
+ar admin 390
+ar labels 390
+ar demo 390
+Edge browser checks passed
+Edge gallery passed: 24 covers, 3 scenes, shelf, search, list, dialog, 10 widths, roles and local assets.
+Edge passed all six Worlds, details, bookmarks, zoom, flip, drag, search, English and Arabic layouts and WebGL fallback.
+40 unique PDF labels decoded with matching IDs
+Quick search, recommendations, shelf, sign-in retry, staff copies and RTL title details passed
+Gallery passed for 24 jackets, drag, keyboard, details, shelf and search
+Member filters, checkout preview, reading, pickup and totals passed
+Light theme and Arabic staff layouts passed at four widths with local assets
+Q01 passed across three Python processes with socket connections and DNS denied. C4 returned, M6 history retained.
+13 isolated checks and 62 observations passed in Edge. JSON export verified.
+Loan policy, late fees and feasibility sensitivity passed.
+All 25 UML pages, 16 sequence links, offline edit, undo, redo, save and reopen passed.
+Lab widths 320–1440 passed with local assets.
+All 62 observations and eight extensions matched the rendered PDF.
+Offline guide passed in Edge from file URLs. Six phases, 13 test references, 25 UML previews, four responsive layouts and both videos verified.

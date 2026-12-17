@@ -1,0 +1,133 @@
+# opening | Folio and the library problem
+intro | Software engineering | Welcome to Folio, our library management system for Software Engineering at Tanta University. We’ll follow a book from a reader’s search to its return.
+problem | The problem | Suppose two readers ask for Clean Code. The catalog lists two copies. One is already on loan. Can the other reader take the remaining copy home?
+conflict | One copy, two requests | A visitor may already be reading it inside the library. A member may also be waiting for pickup. Counting titles alone gives the wrong answer.
+scope | Scope and roles | Our solution tracks each physical copy. Visitors can discover books, members can borrow, librarians manage the desk, and administrators can audit and recover records.
+route | Presentation outline | We’ll start with the requirements and costs, demonstrate the working system, explain its diagrams and code, and test what happens when a rule changes.
+# planning | Requirements and feasibility
+guide | Project guide | Open the project guide. Each phase links to the report and the relevant diagram. The first model reconstructs the manual desk.
+report2 | Manual process | The manual workflow is a scenario to validate with staff. A catalog entry alone cannot tell a reader who currently has the last copy.
+elicitation | Elicitation | To validate the assumptions, we would watch a checkout, compare the shelf with the paper register and ask staff how they handle a late return or a missing card.
+report3 | User stories | A visitor wants to search and read inside the library. A member also wants to take a book home. Those goals lead to different permissions.
+stories | From goals to work | We grouped the wishes into eight user stories. Search, on-site reading, registration and borrowing form the core. Returns, reservations, inventory and reporting complete the cycle.
+report6 | Requirements | Each functional requirement has an acceptance criterion. A copy being read on site must remain unavailable for a home loan.
+quality | Quality requirements | Quality requirements apply across workflows. They cover offline persistence, role restrictions, simultaneous requests, bilingual search and backup recovery.
+report7 | Traceability | Follow the fourth user story to requirement four, the borrowing use case, and test four. It belongs to the second iteration.
+iterations | Incremental delivery | After planning, the first iteration supplies catalog and member records. The second adds reading, checkout and return. The third handles reservations and reporting.
+report4 | Feasibility | The original design assumes one library desk on an existing laptop. Training and data entry still cost staff time.
+options | Alternative approaches | Paper requires manual reconciliation. A spreadsheet still relies on staff to protect the rules. An existing package needs a fit assessment. We chose a local prototype for one desk.
+schedule | Pilot schedule | Our illustrative plan allows twenty-four hours for analysis and models, forty for development and sixteen for verification. At twenty hours a week that takes four weeks.
+report5 | Five-year cost | Development, training and migration cost nine thousand five hundred Egyptian pounds up front. Annual running costs add two thousand one hundred. Over five years the total is twenty thousand.
+benefit | Value of staff time | Twenty transactions a day over two hundred and forty days, saving a minute and a half each, frees a hundred and twenty hours a year. We value that time at nine thousand pounds.
+cost | Cost and benefit | The five-year estimate values time saved at twenty transactions a day. Saving ninety seconds per transaction gives a net value of twenty-five thousand Egyptian pounds.
+payback | Payback | Five years of benefits are worth forty-five thousand pounds. Dividing by the cost gives a benefit to cost ratio of two point two five. Simple payback takes about sixteen and a half months.
+costlow | Sensitivity | Reduce the saving to thirty seconds. The estimate turns into a five-thousand-pound loss. A real pilot should measure how much time the desk actually saves.
+pilot | Recommendation | These figures estimate reusable staff time. We recommend a timed pilot, with paper forms available during the switch and a check that every fallback entry is reconciled.
+# discovery | Finding and saving books
+world | Worlds | Open Folio to explore six illustrated books. Switch landscapes with the arrow keys, or drag the jacket to turn the book around.
+worldview | Exploring the catalog | Here’s the working application. The illustrated worlds introduce six featured titles. The complete sample catalog contains twenty-four titles, with separate records for their copies.
+gallery | Gallery | In the gallery, drag the row or move the slider. Select the center cover to see whether a copy is available.
+search | Search | Search for coding. The search engine groups related words like coding and programming, then ranks the results by similarity.
+filter | Narrowing the results | Filter by category and availability to remove titles without a free copy. An empty result lets the visitor change the query without affecting any library record.
+detail | Related titles | Open Clean Code. One of the two copies is free. The other books below it share topics with this title.
+shelf | My shelf | Use the bookmark to build a personal shelf. Saving a book here does not reserve it or change the inventory.
+arabic | Language and theme | The language button changes the layout to right to left. You can also switch the color theme without losing the books on your shelf.
+# desk | Membership and circulation
+login | Staff sign-in | Choose librarian or administrator and enter the demo PIN on the role card. Only the administrator can inspect the audit log or restore a backup.
+new | Registration | Register a visitor with a name and a unique email address. Use fictional details for this demonstration.
+registered | A new account | Layla now appears as member seven. Another reader can share her name, but reusing her email would create a duplicate, so the system rejects it.
+memberedit | Account status | Staff can update the card or suspend the account. A suspended member cannot borrow. Any waiting list entries must be cancelled before suspension.
+card | Membership card | Open Noor Ali's card. Her member number is M six. The QR code identifies her at the desk and the card shows her borrowing limit.
+stock | Adding a title | Now a new title arrives. The librarian enters the title, author, category and keywords. Saving the form creates the catalog record and the first physical copy.
+stocktwo | Adding another copy | A second copy gets its own number under the same title. Only free copies can be retired, and an active title must keep at least one copy.
+copies | Inventory | Open Clean Code. Copy C four is available while C five is on loan. Each physical copy has a separate identifier.
+labels | QR labels | Print the labels or download an individual code. The circulation desk can also read a QR image when no camera is connected.
+borrow | Loan preview | Enter M six and C four. Check the member, cover and due date before confirming. New loans normally last fourteen days.
+eligibility | Lending rules | Before saving, Folio checks that the account is active, the borrower has fewer than three open loans and they do not already hold this title. It also checks the copy and the queue.
+issued | Checkout | The last available copy is now on loan. A second attempt to borrow the same copy will fail.
+returned | Return | Return C four. There is one free copy again, and Noor's borrowing history still includes the completed loan.
+picks | Recommendations | Open the member card again. Folio uses the words in previously borrowed books to suggest related titles such as Refactoring.
+# operations | Reservations, reports and recovery
+room | Reading room | A visitor can use copy C two in the reading room without joining. Staff finish the visit before the copy can go home.
+reserve | Queue | Dune has no free copy. Enter M one and reserve the title. This puts Maya first in the waiting list.
+late | Overdue loans | Filter the desk by overdue loans. Copy C three is five days late. At two Egyptian pounds per day, the estimated fee is ten pounds.
+pickup | Pickup | Return C three. The queue now offers pickup for Maya. A different member cannot take the copy while she has priority.
+prepared | Confirm the borrower | Selecting prepare pickup fills in the member and copy. The librarian still has to confirm checkout.
+fulfilled | Complete pickup | After confirmation, Maya has the open loan for Dune. Her reservation leaves the queue. The previous borrower’s late fee remains on the original loan.
+report | Inventory and activity | The reports page separates shelf stock, loans, reserved copies and reading room visits. Each point on the chart covers seven days.
+history | Loan history | Filter returned loans by Dune to see the assessed fee. The CSV export includes the full history, even with a filter selected.
+csv | Checking the export | Compare the copy and member numbers across the two Dune loans. The previous row carries the return date and fee. The new row has an empty return date.
+admin | Recovery | Administration records staff actions. Download a signed snapshot before a change. Restoring it replaces the records, so use a disposable library to practice.
+# models | UML workflows and architecture
+uml1 | Manual activity | Start with the current workflow. Follow the arrows from a reader's request through the index and the shelf check. The diamonds represent decisions.
+notation | Reading activity diagrams | The filled circle marks the beginning. A rounded box represents work. At each diamond, follow the branch whose condition is true. The ring around the final dot marks completion.
+uml2 | Proposed activity | The proposed workflow checks copy availability and membership before handing out a book. A visitor can still read inside the library.
+uml3 | System hierarchy | The hierarchy divides the system into smaller services. These groups help the team estimate effort and decide which records to build first.
+uml4 | Discovery and membership | In iteration one, visitors search and staff create member and inventory records. Each oval represents a goal an actor can achieve.
+actors | Use case boundaries | The box defines the software boundary. The actors outside it represent roles. A line to a use case means that role participates in that goal. It does not specify execution order.
+uml5 | Reading and circulation | Iteration two connects the librarian to reading sessions, loans and returns. Look at which operations require a member.
+uml6 | Reservations and operations | Iteration three introduces reservations and reports. The administrator also has access to the audit log and recovery tools.
+uml7 | Architecture | Follow a browser request through Flask to the library service. The service enforces the borrowing rules and uses SQLite to store the results.
+uml8 | Domain model | A title can have many copies. A copy can have many loans over time, but only one open loan at a time.
+multiplicity | Multiplicity | The numbers beside each relationship describe how many records can be connected. A reservation belongs to a title so any suitable returned copy can serve the first member.
+uml9 | Database schema | The foreign keys connect records. A loan points to a physical copy and a member. A reservation points to a title instead.
+report13 | Two interaction views | For each use case, the actor-system model pairs a user action with the visible response. The object interaction model explains which internal participants exchange messages to produce it.
+lifelines | Reading sequences | In each pair, the first diagram analyzes the manual process. The second describes the software design. Vertical lines represent participants over time. Read horizontal arrows in order.
+# sequences | UML sequences for all eight use cases
+uml10 | Search · manual | Read each sequence from top to bottom. On the manual desk, the librarian checks both the card index and the shelf.
+uml11 | Search · design | In the design, the browser sends a search query. The route ranks the catalog matches and returns their availability.
+uml12 | Reading · manual | A visitor requests a book for the reading room. The librarian hands over the copy and puts it back after use.
+uml13 | Reading · design | The system creates a reading record for that copy. Finishing the visit releases it for the next reader.
+uml14 | Registration · manual | The librarian checks the register before assigning a membership number to a new applicant.
+uml15 | Registration · design | The application validates the details and stores a unique email address. A membership number does not grant staff access.
+uml16 | Checkout · manual | A member presents a card. The librarian checks the shelf and the loan ledger before handing over a copy.
+uml17 | Checkout · design | The service checks eligibility, availability and the waiting list. It then saves the loan and displays the due date.
+duplicate | Rejected checkout | Here is an alternative path. The selected member has been suspended. The service refuses checkout. The test compares all seven tables to confirm that nothing changed.
+uml18 | Return · manual | The librarian finds the open entry, checks the original deadline and records the return.
+uml19 | Return · design | The service uses the saved deadline to calculate a late fee. It closes that loan only once.
+uml20 | Reservation · manual | When no copy is free, a paper waiting list records who asked first.
+uml21 | Reservation · design | The application rejects duplicate requests and preserves the order of members waiting for the title.
+priority | Reservation rules | A member already holding this title cannot join the queue. After a return, the first member gets priority, and the remaining requests keep their order.
+uml22 | Inventory · manual | When stock arrives, staff check the index and record the accession number of each physical item.
+uml23 | Inventory · design | The application creates a title and its first copy. Staff can add further copies to the same title.
+uml24 | Reports · manual | A supervisor requests a count. The librarian compares the ledger with the books on the shelf.
+uml25 | Reports · design | The route reads the circulation records and renders the totals. The export request delivers a spreadsheet-ready history.
+exportdeny | Access control | A visitor trying to export the loan history gets a forbidden response. Hiding the export button alone would leave the underlying route unprotected.
+# editing | Editing and saving UML
+editor | Open the model | Open the first activity diagram and choose Edit. Work on a copy so that the original atlas stays intact.
+insert | Insert an action | Select Insert action. The plus signs show where the editor can split a connector into two arrows.
+rename | Name the step | Choose a connector and type Check shelf. Apply the change to give the new action its name.
+applied | Verify the links | Trace the two arrows through the new action. The surrounding sequence stays connected.
+undo | Undo and redo | Undo the label and the insertion to restore the earlier diagram. Redo both steps to bring the change back.
+saved | Save the atlas | Save the draw dot I O file. It contains all twenty-five models, including the changed activity.
+reopened | Reopen and confirm | Open the saved file and find Check shelf again. This verifies the edit survived a complete save and reload.
+# engineering | From the design to the code
+code | Implementation | In the public repository, start with the README. The Flask routes are in app dot py, the lending rules in library dot py, and search in catalog dot py.
+report8 | Layer boundaries | The browser displays a form. Flask verifies the staff role. The service makes the lending decision, and SQLite stores the result. Each layer has a distinct job.
+cohesion | Cohesion and coupling | The member number can come from a keyboard, a camera or a QR image. All three paths use the same checkout rules, so changing the scanner leaves lending logic untouched.
+report9 | Data integrity | The copy identifier links a loan to a specific item. The member identifier links it to a borrower. A return fills in the return date and preserves the original record.
+constraint | One open loan | This unique index covers rows with an empty return date. It blocks a second open loan for a copy while allowing any number of completed loans.
+transaction | Atomic checkout | Flask starts a write transaction before the checks. On success, the loan, queue update and audit entry commit together. A rejected operation rolls back.
+report19 | Application interfaces | The public catalog returns JSON. Loan records and QR images require staff access. Only the administrator can download a signed snapshot.
+ranking | Ranking related books | We build a word profile from titles, authors, categories and keywords. Term frequency measures repetition. Inverse document frequency gives more weight to rarer terms.
+cosine | Similarity | Cosine similarity compares the direction of two profiles. A shared, distinctive programming term helps Refactoring rank above a novel after Noor borrows Clean Code.
+# lab | Acceptance checks and policy changes
+lab | Engineering lab | In rehearsal mode, we open the engineering lab. Each check uses a temporary database, so the library at the desk stays unchanged.
+t04 | Trace a requirement | Select test four and run it. Compare the expected due date with the actual result, then inspect the rejected duplicate loan.
+all | Run all checks | Run the eight functional and five quality checks. The saved verification record includes sixty-two observations across these thirteen scenarios.
+persistence | Offline persistence | The first quality check closes and reopens a temporary database. It finds the same borrower and return date, and the database integrity check succeeds.
+roles | Staff authorization | The second check verifies that guests cannot check out books. A librarian can open the desk, while audit access and restoration remain restricted to administrators.
+exception | Alternative interaction | Open test five. An old return form arrives after another member has borrowed the copy. The system must reject the old form without changing any table.
+race | Concurrent requests | The concurrency check sends reading and borrowing requests for the same copy. Only one of the two clients can succeed.
+languagecheck | Bilingual behavior | The fourth check compares the results for coding and programming after a language switch. The direction changes to right to left and the same five title identifiers remain.
+recovery | Verifying recovery | The fifth check saves six members and eight loans. After adding a member and a loan, it restores the backup and compares every original field. The records match.
+policy | Change request | Change the loan period to twenty-one days. The first loan keeps its original deadline. The second gets the later date.
+policyresult | Compare fees | Both books come back on December eighteenth. The first loan costs six pounds in late fees. The second is on time.
+report18 | Change control | To adopt this policy, the team would update requirement four, revise the checkout test and review the sequence diagrams. We would run regression checks before merging the change.
+proof | Verification record | Save the observations as JSON or print the five-page record. The last two pages document the alternative interactions and their recovery steps.
+# closing | Results, limitations and next steps
+results | What we verified | We began with two requests for the same book. Our demonstration showed how the copy record, the waiting list and the transaction checks decide who can use it.
+modes | Running Folio | The online version gives each browser a temporary demo. Use fictional records and reset it from the demo menu. Changes in one browser stay separate from other visitors.
+offline | Offline presentation | For the original one-desk system, extract the offline package on Windows with Python installed. Start saves the library locally. Rehearse creates a fresh practice library.
+limits | Before real use | The demonstration uses public staff PINs and sample data. A real deployment needs individual staff accounts, a privacy review, tested backups and measurements from the actual desk.
+conclusion | Conclusion | Folio connects eight user goals to working features, their UML models and repeatable checks. The report, diagrams, test evidence and complete source code are linked alongside this presentation. Thank you.
